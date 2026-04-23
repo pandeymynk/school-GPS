@@ -50,8 +50,8 @@ function App() {
               <Certification />
               <PrincipalDesk />
               <PresidentMessage />
-              <Shaping />
               <KeyInformation />
+              <Shaping />
               <Campus />
               <Glance />
             </>

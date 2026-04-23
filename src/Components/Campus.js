@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { GrFormNext, GrFormPrevious } from "react-icons/gr";
 import { Link } from "react-router-dom";
 
-const images = ["/images/GALLERY WEB 5.jpg", "/images/GALLERY WEB 6.jpg"];
+const images = ["/images/GALLERY WEB 5.jpg", "/images/GALLERY WEB 6.jpg", "/images/school38.jpeg", ];
 
 const Campus = () => {
   const [currentIndex, setCurrentIndex] = useState(0);

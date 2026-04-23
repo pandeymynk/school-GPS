@@ -15,25 +15,25 @@ const Display = () => {
         <div className="relative z-10 w-full text-center pb-24 px-4 text-white font-lato">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-[700] uppercase tracking-wide leading-tight text-white drop-shadow-[1px_1px_1px_black]">
             <span className="block sm:hidden">
-              Galaxy Star<br />Public School
+              Galaxy Star<br />Sen. Sec. School
             </span>
             <span className="hidden sm:block whitespace-nowrap">
-              Galaxy Star Public School
+              Galaxy Star Sen. Sec. School
             </span>
           </h1>
 
-          <p className="mt-2 text-xs font-[700] sm:text-sm md:text-base font-medium tracking-wider uppercase">
-            Affiliated to I.C.S.E. PU-158
+          <p className="mt-2 pt-4 text-2xl font-[700] sm:text-2xl md:text-2xl  font-medium tracking-wider uppercase">
+            Affiliated to I.C.S.E. & I.S.C. PU-158
           </p>
         </div>
 
         {/* Social Icons - Top on small, Bottom on sm+ */}
-        <div className="absolute z-10 text-white text-xl sm:text-2xl flex flex-col space-y-4
+        <div className="absolute z-10 text-white text-2xl sm:text-2xl flex flex-col space-y-4
                         left-4 sm:left-6
                         top-4 sm:top-auto 
                         bottom-auto sm:bottom-24">
           <a
-            href="https://www.youtube.com/"
+            href="https://www.youtube.com/@galaxystarschool"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="YouTube"
@@ -41,7 +41,7 @@ const Display = () => {
             <FaYoutube className="hover:text-red-500 transition-colors duration-300" />
           </a>
           <a
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/galaxystarschool/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -49,7 +49,7 @@ const Display = () => {
             <FaInstagram className="hover:text-pink-500 transition-colors duration-300" />
           </a>
           <a
-            href="https://www.facebook.com/"
+            href="https://www.facebook.com/p/Galaxy-Star-Public-School-Sekhwan-100057501486855/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"

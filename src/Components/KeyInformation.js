@@ -11,7 +11,7 @@ const sections = [
     bgColor: "bg-pink-200",
     icon: School,
     content:
-      "This school is affiliated to the Council for the Indian School Certificate Examinations, New Delhi (vide no. PU-158) (CISCE). The University of Cambridge Local Examination Syndicate, with the assistance of the Inter-State Board for Anglo-Indian Education, established the Council for the Indian School Certificate Examinations in 1958. The school prepares students for the ICSE, from nursery up to class 10.",
+      "This school is affiliated to the Council for the Indian School Certificate Examinations, New Delhi (vide no. PU-158) (CISCE). The University of Cambridge Local Examination Syndicate, with the assistance of the Inter-State Board for Anglo-Indian Education, established the Council for the Indian School Certificate Examinations in 1958. The school prepares students for the ICSE, from nursery up to class 12.",
   },
   {
     title: "Aim of the School",

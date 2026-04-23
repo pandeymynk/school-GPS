@@ -17,7 +17,7 @@ const PrincipalDesk = () => {
         >
           <div className="overflow-hidden rounded-md transition-transform duration-500 ">
             <img
-              src="/images/principal desk.jpg"
+              src="/images/school5.jpeg"
               alt="Principal"
               className="w-full h-auto object-cover"
             />
