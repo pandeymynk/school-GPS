@@ -1,29 +1,328 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url('https://fonts.googleapis.com/css2?family=Gloock&family=Mr+De+Haviland&family=Poppins:wght@200;300;400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Wistania&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Parisienne&family=Dancing+Script:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+
 @import "~slick-carousel/slick/slick.css";
 @import "~slick-carousel/slick/slick-theme.css";
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ============================================
+   GALAXY STAR PUBLIC SCHOOL — COSMIC THEME
+   ============================================ */
+
+:root {
+  --space-950: #020810;
+  --space-900: #040b1f;
+  --space-800: #070f2e;
+  --space-700: #0c1847;
+  --space-600: #162060;
+  --gold: #f4c842;
+  --gold-light: #fde68a;
+  --gold-border: rgba(244, 200, 66, 0.28);
+  --gold-glow: rgba(244, 200, 66, 0.18);
+  --nebula-blue: #3b82f6;
+  --nebula-indigo: #6366f1;
+  --nebula-violet: #8b5cf6;
+  --nebula-cyan: #06b6d4;
+  --starlight: #f0f5ff;
+  --star-muted: #8899b8;
+  --card-glass: rgba(4, 11, 35, 0.65);
+  --card-border: rgba(255, 255, 255, 0.07);
+  --card-border-gold: rgba(244, 200, 66, 0.15);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
 }
-.thick-text {
-  text-shadow: 1px 1px 1px #000;
+
+html {
+  background-color: var(--space-950);
+  scroll-behavior: smooth;
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+
+body {
+  margin: 0;
+  font-family: "Nunito", "Lato", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--starlight);
+  background-color: var(--space-950);
+  background-image:
+    /* Nebula ambient glows */
+    radial-gradient(ellipse 70% 60% at 12% 18%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 50% at 88% 8%,  rgba(59, 130, 246, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse 65% 45% at 55% 90%, rgba(139, 92, 246, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 55% at 82% 55%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+    /* Star field — layer 1 (brightest, finest) */
+    radial-gradient(circle, rgba(255, 255, 255, 0.90) 1px, transparent 1px),
+    /* Star field — layer 2 */
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 1px, transparent 1px),
+    /* Star field — layer 3 (gold-tinted) */
+    radial-gradient(circle, rgba(220, 230, 255, 0.50) 1px, transparent 1px),
+    /* Star field — layer 4 (faintest, largest gaps) */
+    radial-gradient(circle, rgba(255, 255, 255, 0.30) 1px, transparent 1px);
+  background-size:
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    160px 160px,
+    260px 260px,
+    340px 340px,
+    520px 520px;
+  background-position:
+    0 0, 0 0, 0 0, 0 0,
+    0 0,
+    90px 130px,
+    55px 75px,
+    210px 140px;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+
+h1, h2, h3,
+.font-orbitron {
+  font-family: "Orbitron", sans-serif;
+}
+
+.font-cinzel {
+  font-family: "Cinzel", serif;
+}
+
+.font-nunito {
+  font-family: "Nunito", sans-serif;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes orbit-centered {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbit-reverse-centered {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+@keyframes twinkle-star {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50%       { opacity: 1.00; transform: scale(1.4); }
+}
+
+@keyframes float-element {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-gold-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(244, 200, 66, 0.3),
+                0 0 30px rgba(244, 200, 66, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(244, 200, 66, 0.65),
+                0 0 70px rgba(244, 200, 66, 0.25);
+  }
+}
+
+@keyframes shimmer-text {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes slide-up-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shooting-star {
+  0%   { transform: translateX(0) translateY(0);   opacity: 0; width: 0; }
+  10%  { opacity: 1; width: 140px; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateX(-700px) translateY(700px); opacity: 0; }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Glassmorphism card */
+.glass-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+}
+
+.glass-card-gold {
+  background: rgba(4, 11, 35, 0.60);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--card-border-gold);
+  border-radius: 16px;
+}
+
+/* Gold shimmer text */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f4c842 0%,
+    #fde68a 25%,
+    #f4c842 50%,
+    #e8ad10 75%,
+    #f4c842 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-text 3.5s linear infinite;
+}
+
+/* Nebula-style horizontal divider */
+.cosmic-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 200, 66, 0.5) 30%,
+    rgba(99, 102, 241, 0.6) 60%,
+    transparent 100%
+  );
+}
+
+/* Gold glow pulse */
+.pulse-gold {
+  animation: pulse-gold-glow 3s ease-in-out infinite;
+}
+
+/* Float animation */
+.float-anim {
+  animation: float-element 6s ease-in-out infinite;
+}
+
+/* Twinkling star dot */
+.star-twinkle {
+  animation: twinkle-star 2.5s ease-in-out infinite;
+}
+
+/* Orbital ring (centered) */
+.orbital-ring {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: orbit-centered 70s linear infinite;
+}
+
+.orbital-ring-reverse {
+  border-radius: 50%;
+  border: 1px solid rgba(244, 200, 66, 0.08);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  animation: orbit-reverse-centered 50s linear infinite;
+}
+
+/* Cosmic CTA button */
+.cosmic-btn-gold {
+  background: linear-gradient(135deg, #f4c842, #e8ad10);
+  color: #020810;
+  font-weight: 700;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.cosmic-btn-gold:hover {
+  box-shadow: 0 0 25px rgba(244, 200, 66, 0.5), 0 4px 20px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.cosmic-btn-outline {
+  background: transparent;
+  color: var(--starlight);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.3s ease;
+}
+
+.cosmic-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Section heading decoration */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: "Nunito", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(244, 200, 66, 0.1);
+  border: 1px solid rgba(244, 200, 66, 0.25);
+}
+
+/* Shooting star decoration */
+.shooting-star-deco {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  animation: shooting-star 7s ease-in infinite;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Section spacer for fixed navbar */
+.navbar-spacer {
+  height: 68px;
+}
+
+/* Slide up animation for page entry */
+.slide-up-entry {
+  animation: slide-up-in 0.7s ease-out both;
+}
+
+/* Icon badge */
+.icon-star-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(244, 200, 66, 0.1);
+  border: 1px solid rgba(244, 200, 66, 0.2);
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.icon-star-badge:hover {
+  background: rgba(244, 200, 66, 0.18);
+  box-shadow: 0 0 18px rgba(244, 200, 66, 0.25);
+}
+
+/* Scroll bounce arrow */
+.scroll-bounce {
+  animation: scroll-bounce 1.8s ease-in-out infinite;
 }

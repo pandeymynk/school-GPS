@@ -1,114 +1,100 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { GiSchoolBag } from "react-icons/gi";
+import { GiSchoolBag, GiNotebook } from "react-icons/gi";
 import { RiBookShelfFill, RiSchoolLine } from "react-icons/ri";
 import { TfiWrite } from "react-icons/tfi";
 import { IoSchool } from "react-icons/io5";
-import { FaSchool } from "react-icons/fa6";
-
 
 const features = [
-  {
-    icon: <FaSchool className="text-3xl" />,
-    bg: "bg-blue-100",
-    text: "Wide Collection of Books",
-    img: "/images/lib1.jpg",
-  },
-  {
-    icon: <RiBookShelfFill className="text-orange-500 text-3xl" />,
-    bg: "bg-orange-100",
-    text: "Dedicated reading area",
-    img: "/images/lib2.jpg",
-  },
-  {
-    icon: <GiSchoolBag className="text-3xl" />,
-    bg: "bg-purple-100",
-    text: "Weekly library periods",
-    img: "/images/lib6.jpg",
-  },
-  {
-    icon: <TfiWrite className="text-green-600 text-2xl" />,
-    bg: "bg-green-100",
-    text: "Interactive Storytelling & Reading Sessions",
-    img: "/images/lib3.jpg",
-  },
-  {
-    icon: <IoSchool className="text-pink-500 text-3xl" />,
-    bg: "bg-pink-100",
-    text: "Library Club Activities",
-    img: "/images/lib4.jpg",
-  },
-  {
-    icon: <RiSchoolLine className="text-yellow-600 text-3xl" />,
-    bg: "bg-yellow-100",
-    text: "Multilingual Book Collection",
-    img: "/images/lib5.jpg",
-  },
+  { icon: <RiBookShelfFill size={24} />, text: "Wide Collection of Books",              img: "/images/lib1.jpg", color: "#f4c842",  border: "rgba(244,200,66,0.2)" },
+  { icon: <GiSchoolBag size={24} />,     text: "Dedicated Reading Area",                img: "/images/lib2.jpg", color: "#6366f1",  border: "rgba(99,102,241,0.2)" },
+  { icon: <IoSchool size={24} />,        text: "Weekly Library Periods",                img: "/images/lib3.jpg", color: "#22c55e",  border: "rgba(34,197,94,0.2)" },
+  { icon: <TfiWrite size={22} />,        text: "Interactive Storytelling Sessions",     img: "/images/lib4.jpg", color: "#f97316",  border: "rgba(249,115,22,0.2)" },
+  { icon: <GiNotebook size={24} />,      text: "Library Club Activities",               img: "/images/lib5.jpg", color: "#8b5cf6",  border: "rgba(139,92,246,0.2)" },
+  { icon: <RiSchoolLine size={24} />,    text: "Multilingual Book Collection",          img: "/images/lib6.jpg", color: "#06b6d4",  border: "rgba(6,182,212,0.2)" },
 ];
 
 const SchoolLibrary = () => {
   return (
-    <section className="relative  py-16 px-6 md:px-20 font-[Lato]">
-     {/* Navigation Arrows */}
-<Link
-  to="/academics/chemistry-lab"
-  className="hidden md:flex items-center justify-center fixed left-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition z-50"
->
-  <FaArrowLeft />
-</Link>
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      <div
+        className="absolute top-0 right-0 w-96 h-96 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(244,200,66,0.06) 0%, transparent 70%)" }}
+      />
 
-<Link
-  to="/academics/physics-lab"
-  className="hidden md:flex items-center justify-center fixed right-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition z-50"
->
-  <FaArrowRight />
-</Link>
-
-
-      {/* Header */}
-      <div className="mb-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         <Link
           to="/academics"
-          className="text-lg text-black mt-2 font-[500] inline-block mb-2"
+          className="inline-block text-sm font-bold tracking-wide mb-8"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
         >
-          &lt; Back
+          ← Back to Academics
         </Link>
-        <h2 className="text-3xl font-bold text-gray-800">School Library</h2>
-      </div>
 
-      {/* Feature Grid */}
-      <div className="relative grid grid-cols-1 md:grid-cols-2 gap-y-14 gap-x-10">
-        {/* Vertical Line */}
-        <div className="hidden md:block absolute top-0 left-1/2 transform -translate-x-1/2 h-full w-0.5 border-l-2 border-dashed border-black z-0"></div>
+        <span className="section-badge mb-4 inline-flex">Library</span>
+        <h1
+          className="uppercase mb-4"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          School Library
+        </h1>
+        <div className="cosmic-divider mb-10" />
 
-        {features.map((item, idx) => (
+        {/* Feature grid with vertical connector */}
+        <div className="relative grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Dashed connector line */}
           <div
-            key={idx}
-            className={`relative z-10 flex items-center gap-4 ${
-              idx % 2 === 0 ? "md:justify-start" : "md:justify-start "
-            }`}
-          >
-            
-            {/* Image */}
-            <img
-              src={item.img}
-              alt="Feature Illustration"
-              className="w-24 h-24 object-contain"
-            />
+            className="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 h-full w-px pointer-events-none"
+            style={{ border: "1px dashed rgba(244,200,66,0.15)" }}
+          />
 
-            {/* Icon + Text Block */}
-            <div className="max-w-xs flex items-center gap-4">
-              <div
-                className={`p-3 rounded-full flex items-center justify-center ${item.bg}`}
-              >
-                {item.icon}
+          {features.map((item, i) => (
+            <div
+              key={i}
+              className="relative z-10 glass-card p-5 flex items-center gap-5 transition-all duration-300 hover:scale-[1.01]"
+              style={{ borderColor: item.border }}
+            >
+              <img
+                src={item.img}
+                alt={item.text}
+                className="w-20 h-20 object-cover rounded-xl flex-shrink-0"
+                style={{ border: `1px solid ${item.border}` }}
+              />
+              <div className="flex items-center gap-3">
+                <div
+                  className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${item.color}18`, border: `1px solid ${item.border}`, color: item.color }}
+                >
+                  {item.icon}
+                </div>
+                <p
+                  className="font-semibold"
+                  style={{ fontFamily: "Cinzel, serif", color: "#f0f5ff", fontSize: "0.9rem" }}
+                >
+                  {item.text}
+                </p>
               </div>
-              <p className="text-gray-800 font-medium">{item.text}</p>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
+
+      <Link to="/academics/chemistry-lab"
+        className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        <FaArrowLeft />
+      </Link>
+      <Link to="/academics/physics-lab"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        <FaArrowRight />
+      </Link>
     </section>
   );
 };

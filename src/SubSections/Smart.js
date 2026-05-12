@@ -2,94 +2,111 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
+const features = [
+  { tag: "Interactive Boards", title: "Smart Board Integration",  desc: "Touch-enabled boards and multimedia tools enable interactive learning in every classroom.", color: "#3b82f6", border: "rgba(59,130,246,0.2)" },
+  { tag: "Digital Content",    title: "Online Resources",          desc: "Curated digital content, quizzes, and learning videos enrich student understanding.", color: "#f4c842", border: "rgba(244,200,66,0.2)" },
+  { tag: "Engaging Tools",     title: "Collaborative Learning",    desc: "Live annotations, presentations, and discussion tools foster student collaboration.", color: "#8b5cf6", border: "rgba(139,92,246,0.2)" },
+];
+
 const SmartClasses = () => {
   return (
-    <section className="relative bg-white py-16 px-6 md:px-20 font-[Lato]">
-      {/* Left Arrow to Computer Lab */}
-      <Link
-        to="/academics/computer-lab"
-        className="hidden md:flex items-center justify-center fixed left-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition"
-      >
-        <FaArrowLeft />
-      </Link>
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      <div
+        className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)" }}
+      />
 
-      {/* Right Arrow to Music Room */}
-      <Link
-        to="/academics/music-room"
-        className="hidden md:flex items-center justify-center fixed right-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition"
-      >
-        <FaArrowRight />
-      </Link>
-
-      {/* Header */}
-      <div className="mb-10">
+      <div className="max-w-6xl mx-auto relative z-10">
         <Link
           to="/academics"
-          className="text-lg text-black mt-2 font-[500] inline-block mb-2"
+          className="inline-block text-sm font-bold tracking-wide mb-8"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
         >
-          &lt; Back
+          ← Back to Academics
         </Link>
-        <h2 className="text-3xl font-bold text-[#1e2a50]">Smart Classes</h2>
-      </div>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-        {/* Left Side Tags */}
-        <div className="flex flex-col space-y-4 md:col-span-1">
-          <span className="bg-[#1e2a50] text-white px-4 py-2 rounded-full text-center shadow">
-            Interactive Boards
-          </span>
-          <span className="bg-[#1e2a50] text-white px-4 py-2 rounded-full text-center shadow">
-            Digital Content
-          </span>
-          <span className="bg-[#1e2a50] text-white px-4 py-2 rounded-full text-center shadow">
-            Engaging Tools
-          </span>
+        <span className="section-badge mb-4 inline-flex">Technology</span>
+        <h1
+          className="uppercase mb-4"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          Smart Classes
+        </h1>
+        <div className="cosmic-divider mb-10" />
+
+        {/* Feature cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {features.map((f, i) => (
+            <div
+              key={i}
+              className="glass-card p-7 transition-all duration-300 hover:scale-[1.02]"
+              style={{ borderColor: f.border }}
+            >
+              <span
+                className="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase mb-4"
+                style={{
+                  fontFamily: "Nunito, sans-serif",
+                  background: `${f.color}18`,
+                  border: `1px solid ${f.border}`,
+                  color: f.color,
+                }}
+              >
+                {f.tag}
+              </span>
+              <h3
+                className="font-bold mb-3"
+                style={{
+                  fontFamily: "Cinzel, serif",
+                  color: "#f0f5ff",
+                  fontSize: "1rem",
+                }}
+              >
+                {f.title}
+              </h3>
+              <p
+                className="text-sm leading-relaxed"
+                style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8" }}
+              >
+                {f.desc}
+              </p>
+            </div>
+          ))}
         </div>
 
-        {/* Right Side Cards */}
-        <div className="md:col-span-4 space-y-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card 1 */}
-            <div className="bg-[#f3f4f6] p-6 rounded-xl shadow hover:shadow-lg transition">
-              <h3 className="text-xl font-semibold mb-2">Smart Board Integration</h3>
-              <p className="text-sm text-gray-700">
-                Enables interactive learning through touch-enabled boards and multimedia tools.
-              </p>
+        {/* Images */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {["/images/chemistry.jpg", "/images/bio.jpg"].map((src, i) => (
+            <div
+              key={i}
+              className="rounded-xl overflow-hidden"
+              style={{ border: "1px solid rgba(139,92,246,0.2)", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
+            >
+              <img
+                src={src}
+                alt={`Smart Class ${i + 1}`}
+                className="w-full object-cover"
+                style={{ height: "220px" }}
+              />
             </div>
-
-            {/* Card 2 */}
-            <div className="bg-[#f3f4f6] p-6 rounded-xl shadow hover:shadow-lg transition">
-              <h3 className="text-xl font-semibold mb-2">Online Resources</h3>
-              <p className="text-sm text-gray-700">
-                Access to curated digital content, quizzes, and learning videos to enrich understanding.
-              </p>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-[#f3f4f6] p-6 rounded-xl shadow hover:shadow-lg transition">
-              <h3 className="text-xl font-semibold mb-2">Collaborative Learning</h3>
-              <p className="text-sm text-gray-700">
-                Fosters student collaboration with live annotations, presentations, and discussion tools.
-              </p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Two Images in a Row */}
-      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <img
-          src="/images/smart.jpg"
-          alt="Smart Class 1"
-          className="w-full rounded-xl shadow-lg object-cover"
-        />
-        <img
-          src="/images/smart.jpg"
-          alt="Smart Class 2"
-          className="w-full rounded-xl shadow-lg object-cover"
-        />
-      </div>
+      <Link to="/academics/computer-lab"
+        className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        <FaArrowLeft />
+      </Link>
+      <Link to="/academics/music-room"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        <FaArrowRight />
+      </Link>
     </section>
   );
 };

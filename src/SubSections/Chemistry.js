@@ -2,88 +2,133 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
+const cards = [
+  {
+    img: "/images/chemistry.jpg",
+    title: "Organic Chemistry",
+    desc: "Explore carbon compounds, reactions, mechanisms, and hands-on organic experiments in our modern lab setup.",
+    accent: "#3b82f6",
+    border: "rgba(59,130,246,0.2)",
+  },
+  {
+    img: "/images/bio.jpg",
+    title: "Inorganic Chemistry",
+    desc: "Learn about elements, salts, metals, and conduct color reaction experiments to understand periodic trends.",
+    accent: "#22c55e",
+    border: "rgba(34,197,94,0.2)",
+  },
+  {
+    img: "/images/chemistry.jpg",
+    title: "Physical Chemistry",
+    desc: "Dive into kinetics, thermodynamics, and conduct lab-based evaluations to reinforce theoretical principles.",
+    accent: "#f97316",
+    border: "rgba(249,115,22,0.2)",
+  },
+];
+
 const ChemistryLab = () => {
   return (
     <section
-      className="relative min-h-screen bg-cover bg-center py-16 px-6 md:px-20 font-[Lato]"
+      className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden"
       style={{
         backgroundImage: "url('/images/chemistry.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
-      {/* Back Button and Heading */}
-      <div className="mb-10">
+      {/* Dark overlay */}
+      <div
+        className="absolute inset-0"
+        style={{ background: "rgba(2,8,16,0.88)" }}
+      />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        {/* Back link */}
         <Link
           to="/academics"
-          className="text-lg text-white mt-2 font-[500] inline-block mb-2"
+          className="inline-flex items-center gap-2 text-sm font-bold tracking-wide mb-8 transition-colors duration-200"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
+          onMouseEnter={(e) => (e.currentTarget.style.color = "#fde68a")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#f4c842")}
         >
-          &lt; Back
+          ← Back to Academics
         </Link>
-        <h2 className="text-3xl font-[500] text-white">Chemistry Lab</h2>
+
+        <span className="section-badge mb-4 inline-flex">Science Lab</span>
+        <h1
+          className="uppercase mb-8"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          Chemistry Lab
+        </h1>
+        <div className="cosmic-divider mb-10" />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cards.map((card, i) => (
+            <div
+              key={i}
+              className="glass-card overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              style={{ borderColor: card.border }}
+            >
+              <img
+                src={card.img}
+                alt={card.title}
+                className="w-full object-cover"
+                style={{ height: "200px" }}
+              />
+              <div className="p-5">
+                <h3
+                  className="font-bold mb-2"
+                  style={{
+                    fontFamily: "Cinzel, serif",
+                    color: card.accent,
+                    fontSize: "1rem",
+                  }}
+                >
+                  {card.title}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8" }}
+                >
+                  {card.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Left Arrow */}
+      {/* Nav arrows */}
       <Link
         to="/academics/biology-lab"
-        className="fixed z-50 left-2 top-1/2 -translate-y-1/2 bg-white text-black p-2 md:p-3 rounded-full shadow-md hover:bg-[#1e2a50] hover:text-white transition-all duration-300"
+        className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
       >
-        <FaArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
+        <FaArrowLeft />
       </Link>
-
-      {/* Right Arrow */}
       <Link
         to="/academics/library"
-        className="fixed z-50 right-2 top-1/2 -translate-y-1/2 bg-white text-black p-2 md:p-3 rounded-full shadow-md hover:bg-[#1e2a50] hover:text-white transition-all duration-300"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
       >
-        <FaArrowRight className="w-4 h-4 md:w-5 md:h-5" />
+        <FaArrowRight />
       </Link>
-
-      {/* Cards */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mt-12">
-        {/* Card 1 */}
-        <div className="bg-white rounded-xl shadow-xl p-6 text-center flex flex-col justify-start hover:scale-105 transition-transform duration-300 min-h-[400px]">
-          <img
-            src="/images/chemistry-lab.jpg"
-            alt="Organic Chemistry"
-            className="w-full h-52 object-cover rounded-lg"
-          />
-          <div className="mt-4">
-            <h3 className="text-xl font-semibold text-[#1e2a50]">Organic Chemistry</h3>
-            <p className="text-sm text-gray-600 mt-2">
-              Explore carbon compounds, reactions, mechanisms, and hands-on organic experiments in our modern lab setup.
-            </p>
-          </div>
-        </div>
-
-        {/* Card 2 */}
-        <div className="bg-white rounded-xl shadow-xl p-6 text-center flex flex-col justify-start hover:scale-105 transition-transform duration-300 min-h-[400px]">
-          <img
-            src="/images/bio.jpg"
-            alt="Inorganic Chemistry"
-            className="w-full h-52 object-cover rounded-lg"
-          />
-          <div className="mt-4">
-            <h3 className="text-xl font-semibold text-[#1e2a50]">Inorganic Chemistry</h3>
-            <p className="text-sm text-gray-600 mt-2">
-              Learn about elements, salts, metals, and conduct color reaction experiments to understand the periodic trends.
-            </p>
-          </div>
-        </div>
-
-        {/* Card 3 */}
-        <div className="bg-white rounded-xl shadow-xl p-6 text-center flex flex-col justify-start hover:scale-105 transition-transform duration-300 min-h-[400px]">
-          <img
-            src="/images/learn.png"
-            alt="Physical Chemistry"
-            className="w-full h-52 object-cover rounded-lg"
-          />
-          <div className="mt-4">
-            <h3 className="text-xl font-semibold text-[#1e2a50]">Physical Chemistry</h3>
-            <p className="text-sm text-gray-600 mt-2">
-              Dive into concepts like kinetics, thermodynamics, and conduct lab-based evaluations to reinforce theoretical principles.
-            </p>
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

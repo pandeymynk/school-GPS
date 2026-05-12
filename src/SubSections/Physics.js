@@ -5,140 +5,168 @@ import { GiMaterialsScience, GiWeightScale } from "react-icons/gi";
 import { Si365Datascience } from "react-icons/si";
 import { MdScale } from "react-icons/md";
 
-// Tree Structure Component
-const TreeSection = () => {
-  const items = [
-    {
-      icon: <GiMaterialsScience size={36} />,
-    },
-    {
-      icon: <GiWeightScale size={32} />,
-    },
-    {
-      icon: <FaGrav size={36} />,
-    },
-    {
-      icon: <Si365Datascience size={36} />,
-    },
-    {
-      icon: <MdScale size={32} />,
-    },
-  ];
+const topicIcons = [
+  {
+    icon: <GiMaterialsScience size={28} />,
+    label: "Materials",
+    color: "#f4c842",
+  },
+  {
+    icon: <GiWeightScale size={28} />,
+    label: "Weight & Mass",
+    color: "#6366f1",
+  },
+  { icon: <FaGrav size={28} />, label: "Gravity", color: "#22c55e" },
+  {
+    icon: <Si365Datascience size={28} />,
+    label: "Data Science",
+    color: "#f97316",
+  },
+  { icon: <MdScale size={28} />, label: "Measurement", color: "#8b5cf6" },
+];
 
-  return (
-    <div className="relative w-full my-16">
-      <div className="flex justify-between items-start relative max-w-6xl mx-auto px-4">
-        {/* Horizontal Line */}
-        <div className="absolute top-8 left-0 right-0 h-0.5 bg-black z-0"></div>
-
-        {items.map((item, idx) => (
-          <div key={idx} className="relative z-10 flex flex-col items-center w-1/5 text-center">
-            {/* Vertical connector */}
-            <div className="w-1 h-8 bg-black mb-2"></div>
-            {/* Icon Circle */}
-            <div className="bg-white border border-gray-300 rounded-full p-4 shadow-md mb-2">
-              {item.icon}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// Image Cards Section Component
-// Image Cards Section Component
-const ImageCardsSection = () => {
-  const images = [
-    {
-      img: "/images/chemistry-lab.jpg",
-      title: "Simple Pendulum",
-    },
-    {
-      img: "/images/bio.jpg",
-      title: "Light & Reflection",
-    },
-    {
-      img: "/images/shaping.jpg",
-      title: "Magnetism",
-    },
-    {
-      img: "/images/chemistry.jpg",
-      title: "Electric Circuits",
-    },
-  ];
-
-  return (
-    <div className="max-w-6xl mx-auto h-[320px] px-4 mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {images.map((img, idx) => (
-        <div
-          key={idx}
-          className="bg-white shadow-lg rounded-lg overflow-hidden transition transform hover:scale-105 duration-300 flex flex-col items-center p-6"
-        >
-          {/* Circular Image */}
-          <div className="w-40 h-40 rounded-full overflow-hidden mb-4">
-            <img
-              src={img.img}
-              alt={img.title}
-              className="w-full h-full object-cover"
-            />
-          </div>
-          {/* Title */}
-          <div className="text-center">
-            <h4 className="text-lg font-semibold text-black">{img.title}</h4>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
+const experiments = [
+  { img: "/images/chemistry.jpg", title: "Simple Pendulum", accent: "#6366f1" },
+  { img: "/images/bio.jpg", title: "Light & Reflection", accent: "#22c55e" },
+  { img: "/images/chemistry.jpg", title: "Magnetism", accent: "#f4c842" },
+  {
+    img: "/images/chemistry.jpg",
+    title: "Electric Circuits",
+    accent: "#f97316",
+  },
+];
 
 const PhysicsLab = () => {
   return (
-    <section className="relative bg-white py-16 px-6 md:px-20 font-[Lato]">
-      {/* Left Arrow to School Library */}
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      <div
+        className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="max-w-6xl mx-auto relative z-10">
+        <Link
+          to="/academics"
+          className="inline-block text-sm font-bold tracking-wide mb-8"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
+        >
+          ← Back to Academics
+        </Link>
+
+        <span className="section-badge mb-4 inline-flex">Science Lab</span>
+        <h1
+          className="uppercase mb-4"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          Physics Lab
+        </h1>
+        <div className="cosmic-divider mb-10" />
+
+        {/* Topic icons row */}
+        <div className="flex flex-wrap gap-4 mb-10">
+          {topicIcons.map((t, i) => (
+            <div
+              key={i}
+              className="glass-card flex flex-col items-center gap-2 px-6 py-4 text-center"
+              style={{ borderColor: `${t.color}33` }}
+            >
+              <span style={{ color: t.color }}>{t.icon}</span>
+              <span
+                className="text-xs font-semibold"
+                style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8" }}
+              >
+                {t.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Experiment cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          {experiments.map((exp, i) => (
+            <div
+              key={i}
+              className="glass-card overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              style={{ borderColor: `${exp.accent}33` }}
+            >
+              <div className="w-36 h-36 rounded-full overflow-hidden mx-auto mt-5">
+                <img
+                  src={exp.img}
+                  alt={exp.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4 text-center">
+                <h4
+                  className="font-bold"
+                  style={{
+                    fontFamily: "Cinzel, serif",
+                    color: exp.accent,
+                    fontSize: "0.9rem",
+                  }}
+                >
+                  {exp.title}
+                </h4>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Description */}
+        <div
+          className="glass-card p-7"
+          style={{ borderColor: "rgba(99,102,241,0.2)" }}
+        >
+          <p
+            className="leading-relaxed text-center"
+            style={{
+              fontFamily: "Nunito, sans-serif",
+              color: "#8899b8",
+              fontSize: "0.95rem",
+            }}
+          >
+            The Physics Lab is designed to nurture scientific thinking and
+            hands-on learning. Equipped with a variety of instruments and
+            apparatus, students perform experiments aligned with their
+            curriculum. Through activities like measuring gravity, studying
+            magnetism, and exploring circuits, students gain a practical
+            understanding of core physical concepts.
+          </p>
+        </div>
+      </div>
+
       <Link
         to="/academics/library"
-        className="hidden md:flex items-center justify-center fixed left-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition"
+        className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
       >
         <FaArrowLeft />
       </Link>
-
-      {/* Right Arrow to Sports Activities */}
       <Link
         to="/academics/sports"
-        className="hidden md:flex items-center justify-center fixed right-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-3 rounded-full shadow-lg transition"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
       >
         <FaArrowRight />
       </Link>
-
-      {/* Header */}
-      <div className="mb-10">
-        <Link
-          to="/academics"
-          className="text-lg text-black mt-2 font-[500] inline-block mb-2"
-        >
-          &lt; Back
-        </Link>
-        <h2 className="text-3xl font-bold text-black">Physics Lab</h2>
-      </div>
-
-      {/* Tree-like Structure */}
-      <TreeSection />
-
-      {/* Image Cards Section */}
-      <ImageCardsSection />
-      {/* Physics Lab Description */}
-<div className="max-w-4xl mx-auto mt-12 text-center">
-  <p className="text-gray-700 text-lg leading-relaxed">
-    The Physics Lab is designed to nurture scientific thinking and hands-on learning. 
-    Equipped with a variety of instruments and apparatus, students from middle and senior classes perform experiments aligned with their curriculum. 
-    Through activities like measuring gravity, studying magnetism, and exploring circuits, students gain a practical understanding of core physical concepts.
-    Safety protocols and guided supervision ensure a secure and engaging learning environment.
-    The lab fosters curiosity and builds a strong foundation for students aspiring to pursue science in higher studies.
-  </p>
-</div>
-
     </section>
   );
 };

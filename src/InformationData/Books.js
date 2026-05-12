@@ -1,158 +1,145 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  IoIosArrowDown,
-  IoIosArrowUp,
+  IoIosArrowDown, IoIosArrowUp,
 } from "react-icons/io";
 import {
-  FaSchool,
-  FaAppleAlt,
-  FaBook,
-  FaPalette,
-  FaShapes,
-  FaFeatherAlt,
-  FaCalculator,
-  FaGlobe,
-  FaAtom,
-  FaLaptopCode,
-  FaLanguage,
-  FaUserGraduate,
-  FaBrain,
-  FaArrowRight,
+  FaSchool, FaAppleAlt, FaBook, FaPalette, FaShapes, FaFeatherAlt,
+  FaCalculator, FaGlobe, FaAtom, FaLaptopCode, FaLanguage,
+  FaUserGraduate, FaBrain, FaArrowRight,
 } from "react-icons/fa";
 import { GiNotebook, GiArchiveResearch } from "react-icons/gi";
 
 const booksData = {
   "Pre-Nursery": ["Rhymes", "Picture Book", "Fun with Colors"],
-  Nursery: ["English Primer", "Number Book", "Art & Craft", "Rhymes"],
-  LKG: ["English", "Math", "EVS", "Drawing"],
-  UKG: ["English", "Hindi", "Math", "EVS"],
-  "Class 1": ["English Primer", "Mathematics", "EVS", "Drawing"],
-  "Class 2": ["English", "Mathematics", "Hindi", "Science"],
-  "Class 3": ["English Literature", "Mathematics", "Hindi Grammar", "Science"],
-  "Class 4": ["English", "Math", "EVS", "Computer Science"],
-  "Class 5": ["English", "Hindi", "Science", "SST", "Computer"],
-  "Class 6": [
-    "Math",
-    "Science",
-    "English Lit.",
-    "English Lang.",
-    "SST",
-    "Computer",
-  ],
-  "Class 7": ["Math", "Science", "SST", "English", "Hindi", "G.K."],
-  "Class 8": ["Math", "Science", "SST", "English", "Hindi", "Sanskrit"],
-  "Class 9": [
-    "English",
-    "Hindi",
-    "Math",
-    "Science (Phy/Chem/Bio)",
-    "SST",
-    "IT",
-  ],
-  "Class 10": ["Math", "Science", "SST", "English", "Hindi", "Computer"],
+  Nursery:       ["English Primer", "Number Book", "Art & Craft", "Rhymes"],
+  LKG:           ["English", "Math", "EVS", "Drawing"],
+  UKG:           ["English", "Hindi", "Math", "EVS"],
+  "Class 1":     ["English Primer", "Mathematics", "EVS", "Drawing"],
+  "Class 2":     ["English", "Mathematics", "Hindi", "Science"],
+  "Class 3":     ["English Literature", "Mathematics", "Hindi Grammar", "Science"],
+  "Class 4":     ["English", "Math", "EVS", "Computer Science"],
+  "Class 5":     ["English", "Hindi", "Science", "SST", "Computer"],
+  "Class 6":     ["Math", "Science", "English Lit.", "English Lang.", "SST", "Computer"],
+  "Class 7":     ["Math", "Science", "SST", "English", "Hindi", "G.K."],
+  "Class 8":     ["Math", "Science", "SST", "English", "Hindi", "Sanskrit"],
+  "Class 9":     ["English", "Hindi", "Math", "Science (Phy/Chem/Bio)", "SST", "IT"],
+  "Class 10":    ["Math", "Science", "SST", "English", "Hindi", "Computer"],
 };
 
 const iconMap = {
-  "Pre-Nursery": { icon: <FaAppleAlt />, color: "#e53e3e", bg: "#fed7d7" },
-  Nursery: { icon: <FaBook />, color: "#805ad5", bg: "#e9d8fd" },
-  LKG: { icon: <FaPalette />, color: "#d69e2e", bg: "#fefcbf" },
-  UKG: { icon: <FaShapes />, color: "#319795", bg: "#b2f5ea" },
-  "Class 1": { icon: <GiNotebook />, color: "#38a169", bg: "#c6f6d5" },
-  "Class 2": { icon: <FaFeatherAlt />, color: "#dd6b20", bg: "#fbd38d" },
-  "Class 3": { icon: <FaCalculator />, color: "#2b6cb0", bg: "#bee3f8" },
-  "Class 4": { icon: <FaLaptopCode />, color: "#4a5568", bg: "#e2e8f0" },
-  "Class 5": { icon: <FaGlobe />, color: "#6b46c1", bg: "#e9d8fd" },
-  "Class 6": { icon: <FaAtom />, color: "#c53030", bg: "#feb2b2" },
-  "Class 7": { icon: <FaLanguage />, color: "#2f855a", bg: "#c6f6d5" },
-  "Class 8": { icon: <FaUserGraduate />, color: "#1a202c", bg: "#e2e8f0" },
-  "Class 9": { icon: <FaBrain />, color: "#b83280", bg: "#fbb6ce" },
-  "Class 10": { icon: <GiArchiveResearch />, color: "#1c4532", bg: "#9ae6b4" },
+  "Pre-Nursery": { icon: <FaAppleAlt />,        color: "#ef4444", border: "rgba(239,68,68,0.25)"   },
+  Nursery:       { icon: <FaBook />,             color: "#8b5cf6", border: "rgba(139,92,246,0.25)"  },
+  LKG:           { icon: <FaPalette />,          color: "#f4c842", border: "rgba(244,200,66,0.25)"  },
+  UKG:           { icon: <FaShapes />,           color: "#06b6d4", border: "rgba(6,182,212,0.25)"   },
+  "Class 1":     { icon: <GiNotebook />,         color: "#22c55e", border: "rgba(34,197,94,0.25)"   },
+  "Class 2":     { icon: <FaFeatherAlt />,       color: "#f97316", border: "rgba(249,115,22,0.25)"  },
+  "Class 3":     { icon: <FaCalculator />,       color: "#3b82f6", border: "rgba(59,130,246,0.25)"  },
+  "Class 4":     { icon: <FaLaptopCode />,       color: "#a3e635", border: "rgba(163,230,53,0.25)"  },
+  "Class 5":     { icon: <FaGlobe />,            color: "#6366f1", border: "rgba(99,102,241,0.25)"  },
+  "Class 6":     { icon: <FaAtom />,             color: "#ec4899", border: "rgba(236,72,153,0.25)"  },
+  "Class 7":     { icon: <FaLanguage />,         color: "#10b981", border: "rgba(16,185,129,0.25)"  },
+  "Class 8":     { icon: <FaUserGraduate />,     color: "#f4c842", border: "rgba(244,200,66,0.25)"  },
+  "Class 9":     { icon: <FaBrain />,            color: "#c084fc", border: "rgba(192,132,252,0.25)" },
+  "Class 10":    { icon: <GiArchiveResearch />,  color: "#22c55e", border: "rgba(34,197,94,0.25)"   },
 };
 
 const Books = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
 
-  const toggleDropdown = (className) => {
-    setOpenDropdown((prev) => (prev === className ? null : className));
-  };
+  const toggle = (cls) => setOpenDropdown((prev) => (prev === cls ? null : cls));
 
   return (
-    <section className="relative py-16 px-6 md:px-20 font-[Lato] bg-white min-h-screen">
-      {/* Back Link */}
-      <Link
-        to="/information"
-        className="text-lg text-black font-[700] inline-block mb-8"
-      >
-        &lt; Back
-      </Link>
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      <div
+        className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(244,200,66,0.06) 0%, transparent 70%)" }}
+      />
 
-      {/* Section Heading */}
-      <h2 className="text-4xl font-bold text-gray-800 mb-10">School Books</h2>
+      <div className="max-w-4xl mx-auto relative z-10">
+        <Link
+          to="/information"
+          className="inline-block text-sm font-bold tracking-wide mb-8"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
+        >
+          ← Back to Information
+        </Link>
 
-      {/* Book Dropdowns */}
-      <div className="space-y-4">
-        {Object.entries(booksData).map(([className, books], idx) => {
-          const iconDetails = iconMap[className] || {
-            icon: <FaSchool />,
-            color: "#4a5568",
-            bg: "#e2e8f0",
-          };
+        <span className="section-badge mb-4 inline-flex">Curriculum</span>
+        <h1
+          className="uppercase mb-4"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          School Books
+        </h1>
+        <div className="cosmic-divider mb-10" />
 
-          const isOpen = openDropdown === className;
-
-          return (
-            <div
-              key={idx}
-              className="border-b border-gray-300 pb-2 transition-all duration-300"
-            >
-              {/* Toggle Line */}
+        <div className="space-y-3">
+          {Object.entries(booksData).map(([cls, books], idx) => {
+            const meta = iconMap[cls] || { icon: <FaSchool />, color: "#f4c842", border: "rgba(244,200,66,0.2)" };
+            const isOpen = openDropdown === cls;
+            return (
               <div
-                className="flex items-center justify-between cursor-pointer hover:text-[#1e2a50] hover:scale-[1.01] transition-transform duration-200"
-                onClick={() => toggleDropdown(className)}
+                key={idx}
+                className="glass-card overflow-hidden transition-all duration-300"
+                style={{ borderColor: isOpen ? meta.border : "rgba(255,255,255,0.06)" }}
               >
-                <div className="flex items-center gap-3 text-xl font-semibold text-gray-800">
-                  <span
-                    className="rounded-full p-2 text-white"
-                    style={{
-                      backgroundColor: iconDetails.bg,
-                      color: iconDetails.color,
-                    }}
-                  >
-                    {iconDetails.icon}
+                <button
+                  className="w-full flex items-center justify-between px-5 py-4"
+                  onClick={() => toggle(cls)}
+                >
+                  <div className="flex items-center gap-4">
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 text-sm"
+                      style={{ background: `${meta.color}18`, border: `1px solid ${meta.border}`, color: meta.color }}
+                    >
+                      {meta.icon}
+                    </div>
+                    <span
+                      className="font-semibold text-left"
+                      style={{ fontFamily: "Cinzel, serif", color: "#f0f5ff", fontSize: "0.95rem" }}
+                    >
+                      {cls}
+                    </span>
+                  </div>
+                  <span style={{ color: meta.color }}>
+                    {isOpen ? <IoIosArrowUp /> : <IoIosArrowDown />}
                   </span>
-                  {className}
-                </div>
-                {isOpen ? (
-                  <IoIosArrowUp className="text-2xl text-[#1e2a50] transition-transform duration-300" />
-                ) : (
-                  <IoIosArrowDown className="text-2xl text-[#1e2a50] transition-transform duration-300" />
-                )}
-              </div>
+                </button>
 
-              {/* Animated Dropdown List */}
-              <div
-                className={`ml-14 overflow-hidden transition-all duration-500 ease-in-out ${
-                  isOpen ? "max-h-40 opacity-100 mt-3" : "max-h-0 opacity-0"
-                }`}
-              >
-                <ul className="list-disc text-gray-700 text-base space-y-1 pl-4">
-                  {books.map((book, bookIdx) => (
-                    <li key={bookIdx}>{book}</li>
-                  ))}
-                </ul>
+                <div
+                  className="overflow-hidden transition-all duration-500 ease-in-out"
+                  style={{ maxHeight: isOpen ? "200px" : "0", opacity: isOpen ? 1 : 0 }}
+                >
+                  <ul
+                    className="px-5 pb-5 pt-1 space-y-1 ml-12"
+                    style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.9rem" }}
+                  >
+                    {books.map((book, bi) => (
+                      <li key={bi} className="flex items-center gap-2">
+                        <span style={{ color: meta.color, fontSize: "0.5rem" }}>●</span>
+                        {book}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
-      {/* Right Side Floating Link */}
       <Link
         to="/information/uniform"
-        className="flex items-center justify-center fixed right-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-2 sm:p-3 rounded-full shadow-lg transition z-50 text-sm sm:text-base"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}
       >
-        <FaArrowRight className="text-lg sm:text-xl" />
+        <FaArrowRight />
       </Link>
     </section>
   );

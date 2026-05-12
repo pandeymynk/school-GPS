@@ -4,107 +4,104 @@ import { FaArrowRight } from "react-icons/fa";
 
 const BiologyLab = () => {
   return (
-    <section
-      className="relative py-16 px-6 md:px-20 font-[Lato] bg-cover bg-center bg-no-repeat"
-    
-    >
-      {/* Main Content Box */}
-      <div className="bg-white mt-8 bg-opacity-60 backdrop-blur-sm p-8 rounded-lg shadow-xl">
-        {/* Back Link and Title */}
-        <div className="mb-10">
-          <Link
-            to="/academics"
-            className="text-lg text-black mt-2 font-[700] inline-block mb-2"
-          >
-            &lt; Back
-          </Link>
-          <h2 className="text-3xl font-[700] text-gray-800">Biology Lab</h2>
-        </div>
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      {/* Ambient glow */}
+      <div
+        className="absolute top-0 right-0 w-96 h-96 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(34,197,94,0.07) 0%, transparent 70%)" }}
+      />
 
-        {/* Content Grid */}
-        <div className="grid md:grid-cols-2 gap-10 items-start font-[700]">
-          {/* Image */}
-          <div className="rounded-lg overflow-hidden shadow-lg">
+      <div className="max-w-6xl mx-auto relative z-10">
+        <Link
+          to="/academics"
+          className="inline-block text-sm font-bold tracking-wide mb-8 transition-colors duration-200"
+          style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
+        >
+          ← Back to Academics
+        </Link>
+
+        <span className="section-badge mb-4 inline-flex">Science Lab</span>
+        <h1
+          className="uppercase mb-4"
+          style={{
+            fontFamily: "Orbitron, sans-serif",
+            fontWeight: 900,
+            fontSize: "clamp(1.8rem, 4vw, 3rem)",
+            color: "#f0f5ff",
+          }}
+        >
+          Biology Lab
+        </h1>
+        <div className="cosmic-divider mb-10" />
+
+        {/* Intro */}
+        <div
+          className="glass-card p-8 mb-10 grid md:grid-cols-2 gap-8 items-start"
+          style={{ borderColor: "rgba(34,197,94,0.2)" }}
+        >
+          <div className="overflow-hidden rounded-xl">
             <img
-              src="/images/chemistry-lab.jpg"
+              src="/images/chemistry.jpg"
               alt="Biology Lab"
               className="w-full h-auto object-cover"
             />
           </div>
-
-          {/* Text */}
           <div>
-            <p className="mb-4">
-              Our Biology Lab is a vibrant space designed for young scientists to
-              explore life sciences in depth. Equipped with high-quality
-              microscopes, models, and anatomical charts, students perform hands-on
-              experiments to observe cells, tissues, and living organisms.
+            <p
+              className="leading-relaxed mb-4"
+              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.95rem" }}
+            >
+              Our Biology Lab is a vibrant space designed for young scientists to explore life sciences in depth. Equipped with high-quality microscopes, models, and anatomical charts, students perform hands-on experiments to observe cells, tissues, and living organisms.
             </p>
-            <p className="mb-4">
-              The lab supports curriculum-based learning as well as independent
-              exploration under the supervision of experienced faculty. With a
-              focus on safety and curiosity, our lab fosters scientific thinking
-              and practical understanding of biology concepts.
+            <p
+              className="leading-relaxed"
+              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.95rem" }}
+            >
+              The lab supports curriculum-based learning as well as independent exploration under the supervision of experienced faculty. With a focus on safety and curiosity, our lab fosters scientific thinking and practical understanding.
             </p>
           </div>
         </div>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { img: "/images/chemistry.jpg", title: "Microscopic Studies" },
+            { img: "/images/bio.jpg",       title: "Human Anatomy" },
+            { img: "/images/chemistry.jpg", title: "Hands-On Learning" },
+          ].map((card, i) => (
+            <div
+              key={i}
+              className="glass-card overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+              style={{ borderColor: "rgba(34,197,94,0.2)" }}
+            >
+              <div className="h-52 overflow-hidden">
+                <img src={card.img} alt={card.title} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-4 text-center">
+                <h3
+                  className="font-bold"
+                  style={{ fontFamily: "Cinzel, serif", color: "#22c55e", fontSize: "0.95rem" }}
+                >
+                  {card.title}
+                </h3>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Additional Cards Section */}
-<div className="mt-16 grid md:grid-cols-3 gap-8">
-  {/* Card 1 */}
-  <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-    <div className="h-[300px] overflow-hidden">
-      <img
-        src="/images/micro.png"
-        alt="Microscope Work"
-        className="w-full h-full object-cover"
-      />
-    </div>
-    <div className="p-3 text-center">
-      <h3 className="text-lg font-semibold">Microscopic Studies</h3>
-    </div>
-  </div>
-
-  {/* Card 2 */}
-  <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-    <div className="h-[300px] overflow-hidden">
-      <img
-        src="/images/anatomy.png"
-        alt="Anatomy Practice"
-        className="w-full h-full object-cover"
-      />
-    </div>
-    <div className="p-3 text-center">
-      <h3 className="text-lg font-semibold">Human Anatomy</h3>
-    </div>
-  </div>
-
-  {/* Card 3 */}
-  <div className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-    <div className="h-[300px] overflow-hidden">
-      <img
-        src="/images/learn.png"
-        alt="Dissection"
-        className="w-full h-full object-cover"
-      />
-    </div>
-    <div className="p-3 text-center">
-      <h3 className="text-lg font-semibold">Hands-On Learning</h3>
-    </div>
-  </div>
-</div>
-
-
-  {/* Right Arrow Navigation*/}
-<Link
-  to="/academics/chemistry-lab"
-  className="flex items-center justify-center fixed right-4 top-1/2 transform -translate-y-1/2 bg-white hover:bg-[#1e2a50] hover:text-white text-black p-2 sm:p-3 rounded-full shadow-lg transition z-50 text-sm sm:text-base"
->
-  <FaArrowRight className="text-lg sm:text-xl" />
-</Link>
-
-
+      <Link
+        to="/academics/chemistry-lab"
+        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
+      >
+        <FaArrowRight />
+      </Link>
     </section>
   );
 };
