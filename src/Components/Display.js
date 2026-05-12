@@ -31,7 +31,7 @@ const Display = () => {
     <div
       className="relative min-h-screen overflow-hidden flex items-center justify-center"
       style={{
-        backgroundImage: "url('/images/galaxy star wallpaper.jpg')",
+        backgroundImage: "url('/images/galaxy%20star%20wallpaper.jpg')",
         backgroundSize: "cover",
         backgroundPosition: "center top",
       }}
