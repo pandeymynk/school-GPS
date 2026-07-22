@@ -1,9 +1,16 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight, FaGrav } from "react-icons/fa";
 import { GiMaterialsScience, GiWeightScale } from "react-icons/gi";
 import { Si365Datascience } from "react-icons/si";
 import { MdScale } from "react-icons/md";
+import { motion, AnimatePresence } from "framer-motion";
+
+const backgroundImages = [
+  "/renamed_website_images/physics-lab-1.jpg",
+  "/renamed_website_images/physics-lab-2.jpg",
+  "/renamed_website_images/physics-lab-3.jpg",
+];
 
 const topicIcons = [
   {
@@ -26,25 +33,63 @@ const topicIcons = [
 ];
 
 const experiments = [
-  { img: "/images/chemistry.jpg", title: "Simple Pendulum", accent: "#6366f1" },
-  { img: "/images/bio.jpg", title: "Light & Reflection", accent: "#22c55e" },
-  { img: "/images/chemistry.jpg", title: "Magnetism", accent: "#f4c842" },
   {
-    img: "/images/chemistry.jpg",
+    img: "/renamed_website_images/physics-lab-4.jpg",
+    title: "Simple Pendulum",
+    accent: "#6366f1",
+  },
+  {
+    img: "/renamed_website_images/physics-lab-2.jpg",
+    title: "Light & Reflection",
+    accent: "#22c55e",
+  },
+  {
+    img: "/renamed_website_images/physics-lab-3.jpg",
+    title: "Magnetism",
+    accent: "#f4c842",
+  },
+  {
+    img: "/renamed_website_images/physics-lab-1.jpg",
     title: "Electric Circuits",
     accent: "#f97316",
   },
 ];
 
 const PhysicsLab = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      {/* Background Slideshow */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentImageIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${backgroundImages[currentImageIndex]}')`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
+      {/* Dark overlay */}
       <div
-        className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)",
-        }}
+        className="absolute inset-0 z-1"
+        style={{ background: "rgba(2,8,16,0.88)" }}
       />
 
       <div className="max-w-6xl mx-auto relative z-10">

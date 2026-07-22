@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiMenu, FiX } from "react-icons/fi";
+import { FiMenu, FiX, FiPhone, FiMail } from "react-icons/fi";
+import { FaYoutube, FaInstagram, FaFacebookF } from "react-icons/fa";
 import { HiOutlineArrowNarrowRight } from "react-icons/hi";
 
 const Navbar = () => {
@@ -23,14 +24,58 @@ const Navbar = () => {
 
   return (
     <>
-      <nav
-        className="fixed top-0 left-0 w-full h-[68px] z-50 flex items-center justify-between px-5 md:px-10 transition-all duration-500"
+      {/* Top bar — for a formal school look */}
+      <div
+        className="fixed top-0 left-0 w-full h-[32px] z-[60] hidden md:flex items-center justify-between px-10 transition-transform duration-500"
         style={{
-          background: scrolled
-            ? "rgba(2, 8, 16, 0.96)"
-            : "rgba(2, 8, 16, 0.75)",
-          backdropFilter: "blur(22px)",
-          WebkitBackdropFilter: "blur(22px)",
+          background: "rgba(2, 8, 16, 0.98)",
+          borderBottom: "1px solid rgba(244, 200, 66, 0.15)",
+          transform: scrolled ? "translateY(-100%)" : "translateY(0)",
+        }}
+      >
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+            <FiPhone className="text-gold" />
+            <span>+91 12345 67890</span>
+          </div>
+          <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest border-l border-white/10 pl-6">
+            <FiMail className="text-gold" />
+            <span>info@galaxystarschool.com</span>
+          </div>
+          <div className="flex items-center gap-2 text-[10px] font-bold text-gold uppercase tracking-[0.2em] border-l border-white/10 pl-6">
+            <span>Affiliation: PU-158</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <a
+            href="#"
+            className="text-gray-400 hover:text-gold transition-colors"
+          >
+            <FaFacebookF size={12} />
+          </a>
+          <a
+            href="#"
+            className="text-gray-400 hover:text-gold transition-colors"
+          >
+            <FaInstagram size={12} />
+          </a>
+          <a
+            href="#"
+            className="text-gray-400 hover:text-gold transition-colors"
+          >
+            <FaYoutube size={12} />
+          </a>
+        </div>
+      </div>
+
+      <nav
+        className="fixed left-0 w-full h-[68px] z-50 flex items-center justify-between px-5 md:px-10 transition-all duration-500"
+        style={{
+          top: scrolled ? 0 : "32px",
+          background: scrolled ? "rgba(2, 8, 16, 0.96)" : "rgba(2, 8, 16, 0.8)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
           borderBottom: scrolled
             ? "1px solid rgba(244, 200, 66, 0.12)"
             : "1px solid rgba(255, 255, 255, 0.05)",
@@ -38,23 +83,26 @@ const Navbar = () => {
         }}
       >
         {/* Logo + School Name */}
-        <Link to="/" className="flex items-center gap-3 group" onClick={() => setMenuOpen(false)}>
+        <Link
+          to="/"
+          className="flex items-center gap-3 group"
+          onClick={() => setMenuOpen(false)}
+        >
           <div className="relative flex-shrink-0">
-            {/* Animated gold ring glow behind logo */}
             <div
               className="absolute inset-0 rounded-full blur-md opacity-60 pulse-gold"
               style={{ background: "rgba(244,200,66,0.35)", margin: "-3px" }}
             />
-            {/* Gold gradient ring */}
             <div
               className="relative rounded-full p-[2px]"
               style={{
-                background: "linear-gradient(135deg, #f4c842 0%, #fde68a 50%, #e8ad10 100%)",
+                background:
+                  "linear-gradient(135deg, #f4c842 0%, #fde68a 50%, #e8ad10 100%)",
               }}
             >
               <div className="rounded-full bg-[#020810] p-[2px]">
                 <img
-                  src="/images/logo.png"
+                  src="/renamed_website_images/school-logo.png"
                   alt="Galaxy Star Logo"
                   className="h-9 w-9 object-contain rounded-full"
                 />
@@ -71,7 +119,10 @@ const Navbar = () => {
             </span>
             <span
               className="block text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-[0.18em] uppercase"
-              style={{ fontFamily: "Nunito, sans-serif", color: "rgba(244,200,66,0.75)" }}
+              style={{
+                fontFamily: "Nunito, sans-serif",
+                color: "rgba(244,200,66,0.75)",
+              }}
             >
               Public School
             </span>
@@ -86,13 +137,17 @@ const Navbar = () => {
               <li key={item.path} className="relative">
                 <Link
                   to={item.path}
-                  className="text-xs tracking-[0.1em] uppercase font-semibold transition-all duration-300"
+                  className="text-xs tracking-[0.1em] uppercase font-bold transition-all duration-300"
                   style={{
                     fontFamily: "Nunito, sans-serif",
                     color: isActive ? "#f4c842" : "#8899b8",
                   }}
-                  onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.color = "#f0f5ff"; }}
-                  onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = "#8899b8"; }}
+                  onMouseEnter={(e) => {
+                    if (!isActive) e.currentTarget.style.color = "#f0f5ff";
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isActive) e.currentTarget.style.color = "#8899b8";
+                  }}
                 >
                   {item.name}
                 </Link>
@@ -100,7 +155,8 @@ const Navbar = () => {
                   <span
                     className="absolute -bottom-1 left-0 w-full h-[2px] rounded-full"
                     style={{
-                      background: "linear-gradient(90deg, transparent, #f4c842, transparent)",
+                      background:
+                        "linear-gradient(90deg, transparent, #f4c842, transparent)",
                     }}
                   />
                 )}
@@ -112,29 +168,14 @@ const Navbar = () => {
           <li>
             <Link
               to="/enroll"
-              className="flex items-center gap-2 px-5 py-2 rounded-full text-xs font-black tracking-[0.1em] uppercase transition-all duration-300 hover:scale-105"
+              className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black tracking-[0.15em] uppercase transition-all duration-300 hover:scale-105"
               style={{
                 fontFamily: "Nunito, sans-serif",
-                background: "linear-gradient(135deg, rgba(244,200,66,0.15), rgba(99,102,241,0.12))",
-                border: "1px solid rgba(244,200,66,0.35)",
-                color: "#f4c842",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background =
-                  "linear-gradient(135deg, rgba(244,200,66,0.25), rgba(99,102,241,0.2))";
-                e.currentTarget.style.boxShadow = "0 0 18px rgba(244,200,66,0.2)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background =
-                  "linear-gradient(135deg, rgba(244,200,66,0.15), rgba(99,102,241,0.12))";
-                e.currentTarget.style.boxShadow = "none";
+                background: "linear-gradient(135deg, #f4c842, #e8ad10)",
+                color: "#020810",
               }}
             >
-              <span
-                className="w-1.5 h-1.5 rounded-full inline-block star-twinkle"
-                style={{ background: "#f4c842" }}
-              />
-              Apply &amp; Enroll
+              Enroll Now
             </Link>
           </li>
         </ul>
@@ -178,15 +219,6 @@ const Navbar = () => {
         />
 
         <div className="pt-24 px-7">
-          {/* Star divider */}
-          <div
-            className="w-full h-px mb-8"
-            style={{
-              background:
-                "linear-gradient(90deg, transparent, rgba(244,200,66,0.4), transparent)",
-            }}
-          />
-
           <ul className="flex flex-col gap-6">
             {[...navItems, { name: "Apply & Enroll", path: "/enroll" }].map(
               (item) => {
@@ -205,38 +237,17 @@ const Navbar = () => {
                       <span>{item.name}</span>
                       <HiOutlineArrowNarrowRight
                         className="text-base"
-                        style={{ color: "#f4c842", opacity: isActive ? 1 : 0.5 }}
-                      />
-                    </Link>
-                    {isActive && (
-                      <div
-                        className="h-px mt-2"
                         style={{
-                          background:
-                            "linear-gradient(90deg, rgba(244,200,66,0.5), transparent)",
+                          color: "#f4c842",
+                          opacity: isActive ? 1 : 0.5,
                         }}
                       />
-                    )}
+                    </Link>
                   </li>
                 );
-              }
+              },
             )}
           </ul>
-
-          <div className="mt-10">
-            <p
-              className="text-[10px] tracking-[0.15em] uppercase"
-              style={{ fontFamily: "Nunito, sans-serif", color: "rgba(136,153,184,0.5)" }}
-            >
-              Affiliated to I.C.S.E. &amp; I.S.C.
-            </p>
-            <p
-              className="text-[10px] tracking-[0.15em]"
-              style={{ fontFamily: "Nunito, sans-serif", color: "rgba(244,200,66,0.4)" }}
-            >
-              PU-158
-            </p>
-          </div>
         </div>
       </div>
 

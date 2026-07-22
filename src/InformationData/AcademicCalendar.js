@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CalendarLib from "react-calendar";
 import "react-calendar/dist/Calendar.css";
 import { Link } from "react-router-dom";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { FaArrowLeft } from "react-icons/fa";
 
 const holidays = [
   { date: "2025-01-26", name: "Republic Day" },
@@ -20,8 +20,18 @@ const exams = [
 ];
 
 const monthlyTests = [
-  "2025-01-10","2025-02-10","2025-03-10","2025-04-10","2025-05-10","2025-06-10",
-  "2025-07-10","2025-08-10","2025-09-10","2025-10-10","2025-11-10","2025-12-10",
+  "2025-01-10",
+  "2025-02-10",
+  "2025-03-10",
+  "2025-04-10",
+  "2025-05-10",
+  "2025-06-10",
+  "2025-07-10",
+  "2025-08-10",
+  "2025-09-10",
+  "2025-10-10",
+  "2025-11-10",
+  "2025-12-10",
 ];
 
 const AcademicCalendar = () => {
@@ -30,17 +40,35 @@ const AcademicCalendar = () => {
   const getTileContent = ({ date: d, view }) => {
     if (view !== "month") return null;
     const iso = d.toISOString().split("T")[0];
-    if (holidays.find((h) => h.date === iso))   return <div className="text-[#ef4444] text-[9px] leading-tight">{holidays.find((h) => h.date === iso).name}</div>;
-    if (exams.find((e) => e.date === iso))       return <div className="text-[#3b82f6] text-[9px] leading-tight">{exams.find((e) => e.date === iso).name}</div>;
-    if (monthlyTests.includes(iso))              return <div className="text-[#22c55e] text-[9px] leading-tight">Monthly Test</div>;
+    if (holidays.find((h) => h.date === iso))
+      return (
+        <div className="text-[#ef4444] text-[9px] leading-tight">
+          {holidays.find((h) => h.date === iso).name}
+        </div>
+      );
+    if (exams.find((e) => e.date === iso))
+      return (
+        <div className="text-[#3b82f6] text-[9px] leading-tight">
+          {exams.find((e) => e.date === iso).name}
+        </div>
+      );
+    if (monthlyTests.includes(iso))
+      return (
+        <div className="text-[#22c55e] text-[9px] leading-tight">
+          Monthly Test
+        </div>
+      );
     return null;
   };
 
   return (
-    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+    <section className="relative min-h-screen pt-[120px] pb-20 px-6 md:px-16 md:pt-[96px] overflow-hidden">
       <div
         className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)",
+        }}
       />
 
       <style>{`
@@ -98,7 +126,6 @@ const AcademicCalendar = () => {
           ← Back to Information
         </Link>
 
-        <span className="section-badge mb-4 inline-flex">Schedule</span>
         <h1
           className="uppercase mb-4"
           style={{
@@ -124,18 +151,31 @@ const AcademicCalendar = () => {
             {/* Legend */}
             <div
               className="mt-6 flex gap-6 flex-wrap"
-              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.85rem" }}
+              style={{
+                fontFamily: "Nunito, sans-serif",
+                color: "#8899b8",
+                fontSize: "0.85rem",
+              }}
             >
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full inline-block" style={{ background: "#ef4444" }} />
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ background: "#ef4444" }}
+                />
                 Holiday
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full inline-block" style={{ background: "#3b82f6" }} />
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ background: "#3b82f6" }}
+                />
                 Exam
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full inline-block" style={{ background: "#22c55e" }} />
+                <span
+                  className="w-3 h-3 rounded-full inline-block"
+                  style={{ background: "#22c55e" }}
+                />
                 Monthly Test
               </div>
             </div>
@@ -145,17 +185,30 @@ const AcademicCalendar = () => {
           <div>
             <h2
               className="mb-6 font-bold"
-              style={{ fontFamily: "Cinzel, serif", color: "#f0f5ff", fontSize: "1.1rem" }}
+              style={{
+                fontFamily: "Cinzel, serif",
+                color: "#f0f5ff",
+                fontSize: "1.1rem",
+              }}
             >
               Exam Timeline
             </h2>
-            <div className="relative pl-6" style={{ borderLeft: "2px solid rgba(99,102,241,0.4)" }}>
+            <div
+              className="relative pl-6"
+              style={{ borderLeft: "2px solid rgba(99,102,241,0.4)" }}
+            >
               <div className="space-y-6">
-                {[...exams, { date: "monthly", name: "Monthly Tests", isMonthly: true }].map((exam, i) => (
+                {[
+                  ...exams,
+                  { date: "monthly", name: "Monthly Tests", isMonthly: true },
+                ].map((exam, i) => (
                   <div key={i} className="relative">
                     <div
                       className="absolute -left-[22px] top-2 w-4 h-4 rounded-full border-2"
-                      style={{ background: "#6366f1", borderColor: "rgba(2,8,16,1)" }}
+                      style={{
+                        background: "#6366f1",
+                        borderColor: "rgba(2,8,16,1)",
+                      }}
                     />
                     <div
                       className="glass-card p-4 transition-all duration-300 hover:scale-[1.01]"
@@ -163,16 +216,28 @@ const AcademicCalendar = () => {
                     >
                       <h3
                         className="font-semibold mb-1"
-                        style={{ fontFamily: "Cinzel, serif", color: "#f0f5ff", fontSize: "0.9rem" }}
+                        style={{
+                          fontFamily: "Cinzel, serif",
+                          color: "#f0f5ff",
+                          fontSize: "0.9rem",
+                        }}
                       >
                         {exam.name}
                       </h3>
                       <p
-                        style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.82rem" }}
+                        style={{
+                          fontFamily: "Nunito, sans-serif",
+                          color: "#8899b8",
+                          fontSize: "0.82rem",
+                        }}
                       >
                         {exam.isMonthly
                           ? "Occurs on the 10th of every month"
-                          : new Date(exam.date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+                          : new Date(exam.date).toLocaleDateString("en-IN", {
+                              day: "numeric",
+                              month: "long",
+                              year: "numeric",
+                            })}
                       </p>
                     </div>
                   </div>
@@ -183,7 +248,11 @@ const AcademicCalendar = () => {
             {/* Holidays list */}
             <h2
               className="mt-10 mb-5 font-bold"
-              style={{ fontFamily: "Cinzel, serif", color: "#f0f5ff", fontSize: "1.1rem" }}
+              style={{
+                fontFamily: "Cinzel, serif",
+                color: "#f0f5ff",
+                fontSize: "1.1rem",
+              }}
             >
               Public Holidays
             </h2>
@@ -194,9 +263,26 @@ const AcademicCalendar = () => {
                   className="glass-card px-4 py-3 flex items-center justify-between"
                   style={{ borderColor: "rgba(239,68,68,0.2)" }}
                 >
-                  <span style={{ fontFamily: "Nunito, sans-serif", color: "#f0f5ff", fontSize: "0.85rem" }}>{h.name}</span>
-                  <span style={{ fontFamily: "Nunito, sans-serif", color: "#ef4444", fontSize: "0.8rem" }}>
-                    {new Date(h.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                  <span
+                    style={{
+                      fontFamily: "Nunito, sans-serif",
+                      color: "#f0f5ff",
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    {h.name}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "Nunito, sans-serif",
+                      color: "#ef4444",
+                      fontSize: "0.8rem",
+                    }}
+                  >
+                    {new Date(h.date).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                    })}
                   </span>
                 </div>
               ))}
@@ -204,21 +290,6 @@ const AcademicCalendar = () => {
           </div>
         </div>
       </div>
-
-      <Link
-        to="/information/transport"
-        className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
-        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}
-      >
-        <FaArrowLeft />
-      </Link>
-      <Link
-        to="/information/campus-info"
-        className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
-        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}
-      >
-        <FaArrowRight />
-      </Link>
     </section>
   );
 };

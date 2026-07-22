@@ -1,7 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { FaYoutube, FaInstagram, FaFacebookF } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const StarDot = ({ style }) => (
   <div
@@ -26,258 +25,131 @@ const GoldDot = ({ style }) => (
   />
 );
 
+const backgroundImages = [
+  "/renamed_website_images/infrastructure-section-screenshot.jpg",
+  "/renamed_website_images/campus-palm-trees.jpg",
+  "/renamed_website_images/parade-training.jpg",
+  "/renamed_website_images/smart-classroom.jpg",
+  "/renamed_website_images/library-reading-1.jpg",
+  "/renamed_website_images/sports-activities-001.jpg",
+];
+
 const Display = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div
-      className="relative min-h-screen overflow-hidden flex items-center justify-center"
-      style={{
-        backgroundImage: "url('/images/galaxy%20star%20wallpaper.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center top",
-      }}
-    >
-      {/* Overlay — lighter so the building shows through */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(2,8,16,0.35) 0%, rgba(2,8,16,0.48) 45%, rgba(2,8,16,0.65) 78%, rgba(2,8,16,0.97) 100%)",
-        }}
-      />
-
-      {/* Orbital rings */}
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "50%",
-          left: "50%",
-          width: "clamp(300px, 70vw, 700px)",
-          height: "clamp(300px, 70vw, 700px)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "50%",
-          animation: "orbit-centered 80s linear infinite",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            right: "-5px",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "9px",
-            height: "9px",
-            borderRadius: "50%",
-            background: "#6366f1",
-            boxShadow: "0 0 14px rgba(99,102,241,0.9)",
-          }}
-        />
-      </div>
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "50%",
-          left: "50%",
-          width: "clamp(200px, 50vw, 500px)",
-          height: "clamp(200px, 50vw, 500px)",
-          border: "1px solid rgba(244,200,66,0.12)",
-          borderRadius: "50%",
-          animation: "orbit-reverse-centered 55s linear infinite",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            right: "-4px",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "7px",
-            height: "7px",
-            borderRadius: "50%",
-            background: "#f4c842",
-            boxShadow: "0 0 12px rgba(244,200,66,0.9)",
-          }}
-        />
-      </div>
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "50%",
-          left: "50%",
-          width: "clamp(120px, 30vw, 300px)",
-          height: "clamp(120px, 30vw, 300px)",
-          border: "1px solid rgba(99,102,241,0.10)",
-          borderRadius: "50%",
-          animation: "orbit-centered 35s linear infinite",
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            right: "-3px",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "5px",
-            height: "5px",
-            borderRadius: "50%",
-            background: "#06b6d4",
-            boxShadow: "0 0 8px rgba(6,182,212,0.9)",
-          }}
-        />
-      </div>
-
-      {/* Sun decoration */}
-      <div
-        className="absolute pointer-events-none float-anim"
-        style={{
-          top: "7%",
-          right: "7%",
-          width: "clamp(50px,6vw,88px)",
-          height: "clamp(50px,6vw,88px)",
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle at 35% 35%, #ffe8a8 0%, #ffbf47 55%, #f48a1d 100%)",
-          boxShadow:
-            "0 0 50px rgba(255,191,71,0.6),0 0 100px rgba(255,140,0,0.3)",
-        }}
-      />
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "3%",
-          right: "3%",
-          width: "clamp(110px,14vw,185px)",
-          height: "clamp(110px,14vw,185px)",
-          border: "1px solid rgba(255,255,255,0.14)",
-          borderRadius: "50%",
-        }}
-      />
-      <div
-        className="absolute pointer-events-none"
-        style={{
-          top: "0%",
-          right: "0%",
-          width: "clamp(150px,18vw,250px)",
-          height: "clamp(150px,18vw,250px)",
-          border: "1px solid rgba(255,255,255,0.06)",
-          borderRadius: "50%",
-        }}
-      />
-
-      {/* Stars */}
-      <StarDot
-        style={{
-          top: "12%",
-          left: "8%",
-          width: "3px",
-          height: "3px",
-          animationDelay: "0s",
-        }}
-      />
-      <StarDot
-        style={{
-          top: "22%",
-          left: "20%",
-          width: "2px",
-          height: "2px",
-          animationDelay: "1.2s",
-        }}
-      />
-      <StarDot
-        style={{
-          top: "35%",
-          left: "6%",
-          width: "2px",
-          height: "2px",
-          animationDelay: "0.7s",
-        }}
-      />
-      <StarDot
-        style={{
-          top: "55%",
-          left: "15%",
-          width: "3px",
-          height: "3px",
-          animationDelay: "2.1s",
-        }}
-      />
-      <StarDot
-        style={{
-          top: "18%",
-          right: "30%",
-          width: "2px",
-          height: "2px",
-          animationDelay: "1.8s",
-        }}
-      />
-      <StarDot
-        style={{
-          top: "42%",
-          right: "18%",
-          width: "3px",
-          height: "3px",
-          animationDelay: "0.9s",
-        }}
-      />
-      <GoldDot
-        style={{
-          top: "28%",
-          left: "40%",
-          width: "3px",
-          height: "3px",
-          animationDelay: "0.5s",
-        }}
-      />
-      <GoldDot
-        style={{
-          top: "62%",
-          right: "35%",
-          width: "2px",
-          height: "2px",
-          animationDelay: "2.3s",
-        }}
-      />
-
-      {/* Shooting star */}
-      <div
-        className="pointer-events-none"
-        style={{
-          position: "absolute",
-          top: "20%",
-          right: "25%",
-          width: "120px",
-          height: "1px",
-          background: "linear-gradient(90deg,rgba(244,200,66,0.9),transparent)",
-          animation: "shooting-star 9s ease-in infinite",
-          animationDelay: "3s",
-        }}
-      />
-
-      {/* ── Hero content ── */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9 }}
-        className="relative z-10 text-center px-6 max-w-3xl mx-auto w-full"
-      >
-
-        <div className="relative z-10">
-          {/* Tagline */}
+    <div className="relative min-h-screen overflow-hidden flex items-center justify-center">
+      {/* Background Slideshow */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="flex justify-center mb-5"
+            key={currentImageIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${backgroundImages[currentImageIndex]}')`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
+      {/* Deep Space Overlay - ensures the school building shows through but stays cosmic */}
+      <div
+        className="absolute inset-0 pointer-events-none z-1"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2,8,16,0.5) 0%, rgba(2,8,16,0.3) 40%, rgba(2,8,16,0.6) 75%, rgba(2,8,16,0.9) 100%)",
+        }}
+      />
+
+      {/* Subtle Star Particles for the school building atmosphere */}
+      <div className="absolute inset-0 pointer-events-none opacity-40 z-2">
+        <StarDot
+          style={{
+            top: "15%",
+            left: "10%",
+            width: "2px",
+            height: "2px",
+            animationDelay: "0s",
+          }}
+        />
+        <StarDot
+          style={{
+            top: "25%",
+            right: "15%",
+            width: "3px",
+            height: "3px",
+            animationDelay: "1s",
+          }}
+        />
+        <StarDot
+          style={{
+            bottom: "30%",
+            left: "20%",
+            width: "2px",
+            height: "2px",
+            animationDelay: "1.5s",
+          }}
+        />
+        <StarDot
+          style={{
+            top: "40%",
+            left: "45%",
+            width: "1px",
+            height: "1px",
+            animationDelay: "2s",
+          }}
+        />
+        <GoldDot
+          style={{
+            top: "10%",
+            left: "30%",
+            width: "2px",
+            height: "2px",
+            animationDelay: "0.5s",
+          }}
+        />
+        <GoldDot
+          style={{
+            bottom: "45%",
+            right: "25%",
+            width: "3px",
+            height: "3px",
+            animationDelay: "2.5s",
+          }}
+        />
+      </div>
+
+      {/* Hero content */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1 }}
+        className="relative z-10 text-center px-6 max-w-4xl mx-auto w-full"
+      >
+        <div className="relative">
+          {/* Top Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="mb-8 flex justify-center"
           >
-            <span className="section-badge">
-              <span
-                className="inline-block w-1.5 h-1.5 rounded-full star-twinkle"
-                style={{ background: "#f4c842" }}
-              />
-              Explore · Learn · Orbit Excellence
-              <span
-                className="inline-block w-1.5 h-1.5 rounded-full star-twinkle"
-                style={{ background: "#f4c842", animationDelay: "1.2s" }}
-              />
+            <span className="section-badge px-6 py-2">
+              <span className="w-2 h-2 rounded-full bg-gold mr-2 animate-pulse" />
+              Empowering Future Leaders
             </span>
           </motion.div>
 
@@ -285,181 +157,99 @@ const Display = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
           >
             <h1
-              className="uppercase leading-none mb-1"
+              className="font-black tracking-tight leading-none mb-2"
               style={{
                 fontFamily: "Orbitron, sans-serif",
-                fontWeight: 900,
-                fontSize: "clamp(2rem, 5.5vw, 4.2rem)",
-                letterSpacing: "0.05em",
+                fontSize: "clamp(2.5rem, 8vw, 5rem)",
                 color: "#f4c842",
-                filter:
-                  "drop-shadow(0 0 18px rgba(244,200,66,0.55)) drop-shadow(0 3px 6px rgba(0,0,0,0.9))",
+                filter: "drop-shadow(0 0 20px rgba(244,200,66,0.4))",
+                textShadow: "2px 2px 4px rgba(0,0,0,0.8)",
               }}
             >
-              Galaxy Star
+              GALAXY STAR
             </h1>
-            <h1
-              className="uppercase leading-none"
+            <h2
+              className="font-black tracking-[0.2em] uppercase mb-6"
               style={{
                 fontFamily: "Orbitron, sans-serif",
-                fontWeight: 900,
-                fontSize: "clamp(1.5rem, 4vw, 3rem)",
-                letterSpacing: "0.12em",
+                fontSize: "clamp(1.2rem, 3.5vw, 2.8rem)",
                 color: "#ffffff",
-                filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.95))",
+                textShadow: "2px 2px 8px rgba(0,0,0,1)",
               }}
             >
               Public School
-            </h1>
+            </h2>
           </motion.div>
 
           {/* Divider */}
           <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-            className="cosmic-divider w-56 mx-auto my-5"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="cosmic-divider w-64 mx-auto mb-8 h-1"
           />
 
-          {/* Affiliation + Award */}
-          <motion.div
+          {/* Subtext */}
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.7 }}
-            className="flex flex-col items-center gap-2 mb-7"
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mb-10 text-gray-200 max-w-2xl mx-auto font-medium"
+            style={{
+              fontFamily: "Nunito, sans-serif",
+              fontSize: "clamp(0.9rem, 1.8vw, 1.15rem)",
+              lineHeight: "1.6",
+              textShadow: "1px 1px 4px rgba(0,0,0,0.8)",
+            }}
           >
-            <p
-              className="font-semibold tracking-widest uppercase"
-              style={{
-                fontFamily: "Nunito, sans-serif",
-                fontSize: "clamp(0.68rem, 1.4vw, 0.85rem)",
-                color: "#e2eaf8",
-              }}
-            >
-              ICSE&nbsp;
-              <span style={{ color: "#94a3b8", fontWeight: 400 }}>
-                (Class X)
-              </span>
-              &ensp;·&ensp; ISC&nbsp;
-              <span style={{ color: "#94a3b8", fontWeight: 400 }}>
-                (Class XII)
-              </span>
-              &ensp;·&ensp; Affiliation No.&nbsp;
-              <span style={{ color: "#f4c842", fontWeight: 800 }}>PU-158</span>
-            </p>
-            <div
-              className="flex items-center gap-2 px-4 py-1.5 rounded-full"
-              style={{
-                background: "rgba(244,200,66,0.12)",
-                border: "1px solid rgba(244,200,66,0.35)",
-                fontFamily: "Nunito, sans-serif",
-                fontSize: "clamp(0.65rem, 1.3vw, 0.8rem)",
-                fontWeight: 700,
-                letterSpacing: "0.12em",
-                color: "#f4c842",
-              }}
-            >
-              🏆&nbsp;2× FAP National Award Winner&nbsp;🏆
-            </div>
-          </motion.div>
+            Nurturing excellence through innovative learning and cosmic
+            inspiration. Affiliated to ICSE & ISC, New Delhi.
+          </motion.p>
 
-          {/* Buttons */}
+          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.85 }}
-            className="flex flex-wrap items-center justify-center gap-4"
+            transition={{ duration: 0.7, delay: 1 }}
+            className="flex flex-wrap items-center justify-center gap-5"
           >
-            <Link
-              to="/academics"
-              className="cosmic-btn-gold px-8 py-3 rounded-full font-black tracking-wide"
-              style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.88rem" }}
-            >
-              Explore Academics
-            </Link>
             <Link
               to="/enroll"
-              className="cosmic-btn-outline px-8 py-3 rounded-full font-bold tracking-wide"
-              style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.88rem" }}
+              className="cosmic-btn-gold px-10 py-4 rounded-full text-sm uppercase tracking-widest"
             >
-              Apply &amp; Enroll
+              Apply for Admission
+            </Link>
+            <Link
+              to="/academics"
+              className="cosmic-btn-outline px-10 py-4 rounded-full text-sm uppercase tracking-widest backdrop-blur-sm"
+            >
+              Our Academics
             </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Social icons */}
-      <div className="absolute left-5 bottom-16 z-10 flex flex-col gap-3">
-        {[
-          {
-            href: "https://www.youtube.com/@galaxystarschool",
-            label: "YouTube",
-            icon: <FaYoutube />,
-            hoverColor: "#ef4444",
-          },
-          {
-            href: "https://www.instagram.com/galaxystarschool/",
-            label: "Instagram",
-            icon: <FaInstagram />,
-            hoverColor: "#f472b6",
-          },
-          {
-            href: "https://www.facebook.com/p/Galaxy-Star-Public-School-Sekhwan-100057501486855/",
-            label: "Facebook",
-            icon: <FaFacebookF />,
-            hoverColor: "#93c5fd",
-          },
-        ].map(({ href, label, icon, hoverColor }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            className="w-9 h-9 rounded-full flex items-center justify-center text-sm transition-all duration-300"
-            style={{
-              background: "rgba(4,11,31,0.75)",
-              border: "1px solid rgba(255,255,255,0.18)",
-              color: "#cbd5e1",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = hoverColor;
-              e.currentTarget.style.borderColor = hoverColor;
-              e.currentTarget.style.boxShadow = `0 0 12px ${hoverColor}55`;
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "#cbd5e1";
-              e.currentTarget.style.borderColor = "rgba(255,255,255,0.18)";
-              e.currentTarget.style.boxShadow = "none";
-            }}
-          >
-            {icon}
-          </a>
-        ))}
-      </div>
-
-      {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
-        <span
-          className="text-[9px] tracking-[0.25em] uppercase"
-          style={{
-            fontFamily: "Nunito, sans-serif",
-            color: "rgba(203,213,225,0.55)",
-          }}
-        >
+      {/* Bottom Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5, duration: 1 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 z-10"
+      >
+        <div className="w-6 h-10 border-2 border-gold/50 rounded-full flex justify-center p-1">
+          <motion.div
+            animate={{ y: [0, 12, 0] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="w-1.5 h-1.5 bg-gold rounded-full"
+          />
+        </div>
+        <span className="text-[10px] text-gold/70 uppercase tracking-[0.3em] font-bold">
           Scroll
         </span>
-        <div
-          className="w-px h-7 scroll-bounce"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(244,200,66,0.7), transparent)",
-          }}
-        />
-      </div>
+      </motion.div>
     </div>
   );
 };

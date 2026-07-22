@@ -1,19 +1,73 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+
+const backgroundImages = [
+  "/renamed_website_images/smart-classes-mobile.jpg",
+  "/renamed_website_images/smart-classroom.jpg",
+  "/renamed_website_images/smart-classroom-session-2.jpg",
+];
 
 const features = [
-  { tag: "Interactive Boards", title: "Smart Board Integration",  desc: "Touch-enabled boards and multimedia tools enable interactive learning in every classroom.", color: "#3b82f6", border: "rgba(59,130,246,0.2)" },
-  { tag: "Digital Content",    title: "Online Resources",          desc: "Curated digital content, quizzes, and learning videos enrich student understanding.", color: "#f4c842", border: "rgba(244,200,66,0.2)" },
-  { tag: "Engaging Tools",     title: "Collaborative Learning",    desc: "Live annotations, presentations, and discussion tools foster student collaboration.", color: "#8b5cf6", border: "rgba(139,92,246,0.2)" },
+  {
+    tag: "Interactive Boards",
+    title: "Smart Board Integration",
+    desc: "Touch-enabled boards and multimedia tools enable interactive learning in every classroom.",
+    color: "#3b82f6",
+    border: "rgba(59,130,246,0.2)",
+  },
+  {
+    tag: "Digital Content",
+    title: "Online Resources",
+    desc: "Curated digital content, quizzes, and learning videos enrich student understanding.",
+    color: "#f4c842",
+    border: "rgba(244,200,66,0.2)",
+  },
+  {
+    tag: "Engaging Tools",
+    title: "Collaborative Learning",
+    desc: "Live annotations, presentations, and discussion tools foster student collaboration.",
+    color: "#8b5cf6",
+    border: "rgba(139,92,246,0.2)",
+  },
 ];
 
 const SmartClasses = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      {/* Background Slideshow */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentImageIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${backgroundImages[currentImageIndex]}')`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
+      {/* Dark overlay */}
       <div
-        className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)" }}
+        className="absolute inset-0 z-1"
+        style={{ background: "rgba(2,8,16,0.88)" }}
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -80,11 +134,17 @@ const SmartClasses = () => {
 
         {/* Images */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {["/images/chemistry.jpg", "/images/bio.jpg"].map((src, i) => (
+          {[
+            "/renamed_website_images/smart-classroom-session-2.jpg",
+            "/renamed_website_images/smart-classroom-session-3.jpg",
+          ].map((src, i) => (
             <div
               key={i}
               className="rounded-xl overflow-hidden"
-              style={{ border: "1px solid rgba(139,92,246,0.2)", boxShadow: "0 8px 32px rgba(0,0,0,0.4)" }}
+              style={{
+                border: "1px solid rgba(139,92,246,0.2)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
+              }}
             >
               <img
                 src={src}
@@ -97,14 +157,28 @@ const SmartClasses = () => {
         </div>
       </div>
 
-      <Link to="/academics/computer-lab"
+      <Link
+        to="/academics/computer-lab"
         className="fixed z-50 left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
-        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
+      >
         <FaArrowLeft />
       </Link>
-      <Link to="/academics/music-room"
+      <Link
+        to="/academics/music-room"
         className="fixed z-50 right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full items-center justify-center hidden md:flex transition-all duration-300"
-        style={{ background: "rgba(2,8,16,0.85)", border: "1px solid rgba(244,200,66,0.3)", color: "#f4c842", backdropFilter: "blur(8px)" }}>
+        style={{
+          background: "rgba(2,8,16,0.85)",
+          border: "1px solid rgba(244,200,66,0.3)",
+          color: "#f4c842",
+          backdropFilter: "blur(8px)",
+        }}
+      >
         <FaArrowRight />
       </Link>
     </section>

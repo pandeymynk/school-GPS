@@ -1,0 +1,740 @@
+﻿{
+  "mappings": [
+    {
+      "src": "public/images/logo.png",
+      "dst": "public\\renamed_website_images\\campus-001.png"
+    },
+    {
+      "src": "public/images/Director.jpg",
+      "dst": "public\\renamed_website_images\\gallery-001.jpg"
+    },
+    {
+      "src": "public/images/school5.jpeg",
+      "dst": "public\\renamed_website_images\\campus-002.jpg"
+    },
+    {
+      "src": "public/images/GALLERY WEB 5.jpg",
+      "dst": "public/renamed_website_images/auditorium-1.jpg"
+    },
+    {
+      "src": "public/images/GALLERY WEB 6.jpg",
+      "dst": "public/renamed_website_images/auditorium-2.jpg"
+    },
+    {
+      "src": "public/latest_images/biolab .jpeg",
+      "dst": "public/renamed_website_images/biology-lab-1.jpg"
+    },
+    {
+      "src": "public/latest_images/chemistrylab.jpeg",
+      "dst": "public/renamed_website_images/chemistry-lab-1.jpg"
+    },
+    {
+      "src": "public/latest_images/chemistrylab1.jpeg",
+      "dst": "public/renamed_website_images/chemistry-lab-2.jpg"
+    },
+    {
+      "src": "public/latest_images/computer lab.jpeg",
+      "dst": "public/renamed_website_images/computer-lab-1.jpg"
+    },
+    {
+      "src": "public/latest_images/computerlab.jpeg",
+      "dst": "public/renamed_website_images/computer-lab-2.jpg"
+    },
+    {
+      "src": "public/latest_images/Physics lab.jpeg",
+      "dst": "public/renamed_website_images/physics-lab-1.jpg"
+    },
+    {
+      "src": "public/latest_images/physics lab1.jpeg",
+      "dst": "public/renamed_website_images/physics-lab-2.jpg"
+    },
+    {
+      "src": "public/latest_images/physics lab2.jpeg",
+      "dst": "public/renamed_website_images/physics-lab-3.jpg"
+    },
+    {
+      "src": "public/latest_images/physicslab3.jpeg",
+      "dst": "public/renamed_website_images/physics-lab-4.jpg"
+    },
+    {
+      "src": "public/latest_images/library.jpeg",
+      "dst": "public\\renamed_website_images\\library-001.jpg"
+    },
+    {
+      "src": "public/latest_images/restroom.jpeg",
+      "dst": "public/renamed_website_images/medical-room-1.jpg"
+    },
+    {
+      "src": "public/latest_images/teachers.jpeg",
+      "dst": "public\\renamed_website_images\\teachers-staff-001.jpg"
+    },
+    {
+      "src": "public/new images/music.jpeg",
+      "dst": "public\\renamed_website_images\\music-room-001.jpg"
+    },
+    {
+      "src": "public/new images/smartclasses.jpeg",
+      "dst": "public\\renamed_website_images\\smart-classes-001.jpg"
+    },
+    {
+      "src": "public/new images/sports.jpeg",
+      "dst": "public\\renamed_website_images\\sports-activities-002.jpg"
+    },
+    {
+      "src": "public/latest_images/award.jpeg",
+      "dst": "public\\renamed_website_images\\events-001.jpg"
+    },
+    {
+      "src": "public/latest_images/award2.jpeg",
+      "dst": "public\\renamed_website_images\\events-002.jpg"
+    },
+    {
+      "src": "public/latest_images/celebration.jpeg",
+      "dst": "public\\renamed_website_images\\events-003.jpg"
+    },
+    {
+      "src": "public/latest_images/celebration1.jpeg",
+      "dst": "public\\renamed_website_images\\events-004.jpg"
+    },
+    {
+      "src": "public/latest_images/celebration2..jpeg",
+      "dst": "public\\renamed_website_images\\events-005.jpg"
+    },
+    {
+      "src": "public/latest_images/classrroom.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-002.jpg"
+    },
+    {
+      "src": "public/latest_images/independenceday.jpeg",
+      "dst": "public\\renamed_website_images\\events-006.jpg"
+    },
+    {
+      "src": "public/latest_images/ward3.jpeg",
+      "dst": "public\\renamed_website_images\\events-007.jpg"
+    },
+    {
+      "src": "public/new images/library.jpeg",
+      "dst": "public\\renamed_website_images\\library-002.jpg"
+    },
+    {
+      "src": "public/new images/msuic room.jpeg",
+      "dst": "public/renamed_website_images/music-room-1.jpg"
+    },
+    {
+      "src": "public/new images/music roo,.jpeg",
+      "dst": "public/renamed_website_images/music-room-2.jpg"
+    },
+    {
+      "src": "public/new images/music room.jpeg",
+      "dst": "public/renamed_website_images/music-room-3.jpg"
+    },
+    {
+      "src": "public/new images/WhatsApp Image 2026-05-16 at 10.11.42 AM.jpeg",
+      "dst": "public\\renamed_website_images\\auditorium-001.jpg"
+    },
+    {
+      "src": "public/new images/WhatsApp Image 2026-05-16 at 10.11.43 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\auditorium-002.jpg"
+    },
+    {
+      "src": "public/new images/WhatsApp Image 2026-05-16 at 10.11.43 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\auditorium-003.jpg"
+    },
+    {
+      "src": ".\\public\\images\\21BCS5319_Kashish.pdf",
+      "dst": "public\\renamed_website_images\\gallery-003.pdf"
+    },
+    {
+      "src": ".\\public\\images\\bio.jpg",
+      "dst": "public\\renamed_website_images\\biology-lab-001.jpg"
+    },
+    {
+      "src": ".\\public\\images\\books.png",
+      "dst": "public\\renamed_website_images\\gallery-004.png"
+    },
+    {
+      "src": ".\\public\\images\\chem.png",
+      "dst": "public\\renamed_website_images\\chemistry-lab-001.png"
+    },
+    {
+      "src": ".\\public\\images\\chemistry.jpg",
+      "dst": "public\\renamed_website_images\\chemistry-lab-002.jpg"
+    },
+    {
+      "src": ".\\public\\images\\galaxy star wallpaper.jpg",
+      "dst": "public\\renamed_website_images\\gallery-005.jpg"
+    },
+    {
+      "src": ".\\public\\images\\GALLERY WEB 1.jpg",
+      "dst": "public\\renamed_website_images\\auditorium-004.jpg"
+    },
+    {
+      "src": ".\\public\\images\\GALLERY WEB 2.jpg",
+      "dst": "public\\renamed_website_images\\auditorium-005.jpg"
+    },
+    {
+      "src": ".\\public\\images\\GALLERY WEB 3.jpg",
+      "dst": "public\\renamed_website_images\\auditorium-006.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib1.jpg",
+      "dst": "public\\renamed_website_images\\library-003.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib2.jpg",
+      "dst": "public\\renamed_website_images\\library-004.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib3.jpg",
+      "dst": "public\\renamed_website_images\\library-005.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib4.jpg",
+      "dst": "public\\renamed_website_images\\library-006.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib5.jpg",
+      "dst": "public\\renamed_website_images\\library-007.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib6.jpg",
+      "dst": "public\\renamed_website_images\\library-008.jpg"
+    },
+    {
+      "src": ".\\public\\images\\lib7.png",
+      "dst": "public\\renamed_website_images\\library-009.png"
+    },
+    {
+      "src": ".\\public\\images\\library.jpg",
+      "dst": "public\\renamed_website_images\\library-010.jpg"
+    },
+    {
+      "src": ".\\public\\images\\nature 2.jpeg",
+      "dst": "public\\renamed_website_images\\campus-003.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\nature.jpeg",
+      "dst": "public\\renamed_website_images\\campus-004.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school1.jpeg",
+      "dst": "public\\renamed_website_images\\campus-005.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school10.jpeg",
+      "dst": "public\\renamed_website_images\\campus-006.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school100.jpeg",
+      "dst": "public\\renamed_website_images\\campus-007.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school102.mp4",
+      "dst": "public\\renamed_website_images\\campus-008.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school103.mp4",
+      "dst": "public\\renamed_website_images\\campus-009.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school104.mp4",
+      "dst": "public\\renamed_website_images\\campus-010.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school105.mp4",
+      "dst": "public\\renamed_website_images\\campus-011.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school106.mp4",
+      "dst": "public\\renamed_website_images\\campus-012.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school107.mp4",
+      "dst": "public\\renamed_website_images\\campus-013.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school108.mp4",
+      "dst": "public\\renamed_website_images\\campus-014.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school109.mp4",
+      "dst": "public\\renamed_website_images\\campus-015.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school11.jpeg",
+      "dst": "public\\renamed_website_images\\campus-016.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school110.mp4",
+      "dst": "public\\renamed_website_images\\campus-017.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school111.mp4",
+      "dst": "public\\renamed_website_images\\campus-018.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school112.mp4",
+      "dst": "public\\renamed_website_images\\campus-019.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school113.mp4",
+      "dst": "public\\renamed_website_images\\campus-020.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school114.mp4",
+      "dst": "public\\renamed_website_images\\campus-021.mp4"
+    },
+    {
+      "src": ".\\public\\images\\school12.jpeg",
+      "dst": "public\\renamed_website_images\\campus-022.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school13.jpeg",
+      "dst": "public\\renamed_website_images\\campus-023.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school14.jpeg",
+      "dst": "public\\renamed_website_images\\campus-024.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school15.jpeg",
+      "dst": "public\\renamed_website_images\\campus-025.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school16.jpeg",
+      "dst": "public\\renamed_website_images\\campus-026.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school18.jpeg",
+      "dst": "public\\renamed_website_images\\campus-027.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school19.jpeg",
+      "dst": "public\\renamed_website_images\\campus-028.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school2.jpeg",
+      "dst": "public\\renamed_website_images\\campus-029.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school20.jpeg",
+      "dst": "public\\renamed_website_images\\campus-030.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school21.jpeg",
+      "dst": "public\\renamed_website_images\\campus-031.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school22.jpeg",
+      "dst": "public\\renamed_website_images\\campus-032.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school23.jpeg",
+      "dst": "public\\renamed_website_images\\campus-033.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school25.jpeg",
+      "dst": "public\\renamed_website_images\\campus-034.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school26.jpeg",
+      "dst": "public\\renamed_website_images\\campus-035.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school27.jpeg",
+      "dst": "public\\renamed_website_images\\campus-036.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school28.jpeg",
+      "dst": "public\\renamed_website_images\\campus-037.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school29.jpeg",
+      "dst": "public\\renamed_website_images\\campus-038.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school3.jpeg",
+      "dst": "public\\renamed_website_images\\campus-039.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school30.jpeg",
+      "dst": "public\\renamed_website_images\\campus-040.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school31.jpeg",
+      "dst": "public\\renamed_website_images\\campus-041.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school32.jpeg",
+      "dst": "public\\renamed_website_images\\campus-042.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school33.jpeg",
+      "dst": "public\\renamed_website_images\\campus-043.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school34.jpeg",
+      "dst": "public\\renamed_website_images\\campus-044.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school35.jpeg",
+      "dst": "public\\renamed_website_images\\campus-045.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school36.jpeg",
+      "dst": "public\\renamed_website_images\\campus-046.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school37.jpeg",
+      "dst": "public\\renamed_website_images\\campus-047.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school38.jpeg",
+      "dst": "public\\renamed_website_images\\campus-048.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school39.jpeg",
+      "dst": "public\\renamed_website_images\\campus-049.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school4.jpeg",
+      "dst": "public\\renamed_website_images\\campus-050.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school40.jpeg",
+      "dst": "public\\renamed_website_images\\campus-051.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school41.jpeg",
+      "dst": "public\\renamed_website_images\\campus-052.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school42.jpeg",
+      "dst": "public\\renamed_website_images\\campus-053.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school43.jpeg",
+      "dst": "public\\renamed_website_images\\campus-054.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school45.jpeg",
+      "dst": "public\\renamed_website_images\\campus-055.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school46.jpeg",
+      "dst": "public\\renamed_website_images\\campus-056.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school47.jpeg",
+      "dst": "public\\renamed_website_images\\campus-057.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school48.jpeg",
+      "dst": "public\\renamed_website_images\\campus-058.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school49.jpeg",
+      "dst": "public\\renamed_website_images\\campus-059.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school50.jpeg",
+      "dst": "public\\renamed_website_images\\campus-060.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school51.jpeg",
+      "dst": "public\\renamed_website_images\\campus-061.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school52.jpeg",
+      "dst": "public\\renamed_website_images\\campus-062.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school53.jpeg",
+      "dst": "public\\renamed_website_images\\campus-063.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school54.jpeg",
+      "dst": "public\\renamed_website_images\\campus-064.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school55.jpeg",
+      "dst": "public\\renamed_website_images\\campus-065.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school56.jpeg",
+      "dst": "public\\renamed_website_images\\campus-066.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school57.jpeg",
+      "dst": "public\\renamed_website_images\\campus-067.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school58.jpeg",
+      "dst": "public\\renamed_website_images\\campus-068.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school59.jpeg",
+      "dst": "public\\renamed_website_images\\campus-069.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school6.jpeg",
+      "dst": "public\\renamed_website_images\\campus-070.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school60.jpeg",
+      "dst": "public\\renamed_website_images\\campus-071.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school61.jpeg",
+      "dst": "public\\renamed_website_images\\campus-072.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school62.jpeg",
+      "dst": "public\\renamed_website_images\\campus-073.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school63.jpeg",
+      "dst": "public\\renamed_website_images\\campus-074.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school64.jpeg",
+      "dst": "public\\renamed_website_images\\campus-075.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school65.jpeg",
+      "dst": "public\\renamed_website_images\\campus-076.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school66.jpeg",
+      "dst": "public\\renamed_website_images\\campus-077.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school67.jpeg",
+      "dst": "public\\renamed_website_images\\campus-078.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school68.jpeg",
+      "dst": "public\\renamed_website_images\\campus-079.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school69.jpeg",
+      "dst": "public\\renamed_website_images\\campus-080.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school7.jpeg",
+      "dst": "public\\renamed_website_images\\campus-081.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school71.jpeg",
+      "dst": "public\\renamed_website_images\\campus-082.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school72.jpeg",
+      "dst": "public\\renamed_website_images\\campus-083.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school74.jpeg",
+      "dst": "public\\renamed_website_images\\campus-084.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school76.jpeg",
+      "dst": "public\\renamed_website_images\\campus-085.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school78.jpeg",
+      "dst": "public\\renamed_website_images\\campus-086.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school8.jpeg",
+      "dst": "public\\renamed_website_images\\campus-087.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school81.jpeg",
+      "dst": "public\\renamed_website_images\\campus-088.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school82.jpeg",
+      "dst": "public\\renamed_website_images\\campus-089.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school83.jpeg",
+      "dst": "public\\renamed_website_images\\campus-090.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school84.jpeg",
+      "dst": "public\\renamed_website_images\\campus-091.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school85.jpeg",
+      "dst": "public\\renamed_website_images\\campus-092.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school86.jpeg",
+      "dst": "public\\renamed_website_images\\campus-093.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school87.jpeg",
+      "dst": "public\\renamed_website_images\\campus-094.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school88.jpeg",
+      "dst": "public\\renamed_website_images\\campus-095.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school89.jpeg",
+      "dst": "public\\renamed_website_images\\campus-096.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school9.jpeg",
+      "dst": "public\\renamed_website_images\\campus-097.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school90.jpeg",
+      "dst": "public\\renamed_website_images\\campus-098.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school91.jpeg",
+      "dst": "public\\renamed_website_images\\campus-099.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school92.jpeg",
+      "dst": "public\\renamed_website_images\\campus-100.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school93.jpeg",
+      "dst": "public\\renamed_website_images\\campus-101.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school96.jpeg",
+      "dst": "public\\renamed_website_images\\campus-102.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school97.jpeg",
+      "dst": "public\\renamed_website_images\\campus-103.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school98.jpeg",
+      "dst": "public\\renamed_website_images\\campus-104.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\school99.jpeg",
+      "dst": "public\\renamed_website_images\\campus-105.jpeg"
+    },
+    {
+      "src": ".\\public\\images\\Shaping.jpg",
+      "dst": "public\\renamed_website_images\\campus-106.jpg"
+    },
+    {
+      "src": ".\\public\\images\\smart.jpg",
+      "dst": "public\\renamed_website_images\\smart-classes-002.jpg"
+    },
+    {
+      "src": ".\\public\\latest_images\\library2.jpeg",
+      "dst": "public\\renamed_website_images\\library-011.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\library3.jpeg",
+      "dst": "public\\renamed_website_images\\library-012.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.31 PM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-001.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.32 PM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-002.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.32 PM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-003.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.33 PM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-004.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.33 PM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-005.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.34 PM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-006.jpeg"
+    },
+    {
+      "src": ".\\public\\latest_images\\WhatsApp Image 2026-05-19 at 5.03.35 PM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-007.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.43 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-008.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.44 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-009.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.44 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-010.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.45 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-011.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.45 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-012.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.46 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-013.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.46 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-014.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.46 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-015.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.47 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-016.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.47 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-017.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.47 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-018.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.49 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-019.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.49 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-020.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.50 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-021.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.52 AM (1).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-022.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.52 AM (2).jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-023.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.52 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-024.jpeg"
+    },
+    {
+      "src": ".\\public\\new images\\WhatsApp Image 2026-05-16 at 10.11.53 AM.jpeg",
+      "dst": "public\\renamed_website_images\\gallery-whatsapp-025.jpeg"
+    }
+  ]
+}

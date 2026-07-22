@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { BookOpenText, School, ScrollText, Languages } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion, useInView } from "framer-motion";
+import { HiOutlineArrowNarrowRight } from "react-icons/hi";
 
 const sections = [
   {
@@ -49,64 +50,48 @@ export default function KeyInformation() {
   return (
     <section
       ref={ref}
-      className="relative py-24 px-6 md:px-16 overflow-hidden"
+      className="relative py-24 px-6 md:px-16 overflow-hidden bg-[#020810]"
     >
-      {/* Ambient nebula blobs */}
-      <div
-        className="absolute bottom-0 right-0 w-96 h-96 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="max-w-6xl mx-auto">
+      {/* Background Decor */}
+      <div className="absolute top-1/2 left-0 w-[500px] h-[500px] bg-blue-900/10 blur-[120px] rounded-full pointer-events-none -translate-y-1/2" />
+      
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Header row */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 mb-14"
+          transition={{ duration: 0.8 }}
+          className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-20"
         >
-          <div>
-            <span className="section-badge mb-3 inline-flex">Key Information</span>
+          <div className="max-w-2xl">
+            <span className="section-badge mb-6 inline-flex">Essential Details</span>
             <h2
-              className="uppercase tracking-wide"
+              className="font-black uppercase tracking-tight mb-6"
               style={{
                 fontFamily: "Orbitron, sans-serif",
-                fontWeight: 800,
-                fontSize: "clamp(1.4rem, 3vw, 2.2rem)",
-                color: "#f0f5ff",
+                fontSize: "clamp(2rem, 4vw, 3.5rem)",
+                color: "#ffffff",
               }}
             >
-              About Our School
+              About Our <span className="text-gold">Academic</span> Standards
             </h2>
+            <p className="text-gray-400 text-lg leading-relaxed">
+              Founded on the principles of excellence and integrity, Galaxy Star Public School 
+              provides a rigorous academic framework designed to prepare students for global challenges.
+            </p>
           </div>
 
           <Link
             to="/information"
-            className="flex-shrink-0 px-6 py-2.5 rounded-full text-xs font-bold tracking-[0.1em] uppercase transition-all duration-300 hover:scale-105"
-            style={{
-              fontFamily: "Nunito, sans-serif",
-              background: "rgba(244,200,66,0.08)",
-              border: "1px solid rgba(244,200,66,0.3)",
-              color: "#f4c842",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "rgba(244,200,66,0.15)";
-              e.currentTarget.style.boxShadow = "0 0 16px rgba(244,200,66,0.2)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "rgba(244,200,66,0.08)";
-              e.currentTarget.style.boxShadow = "none";
-            }}
+            className="group flex items-center gap-3 px-8 py-4 rounded-xl border border-gold/30 bg-gold/5 text-gold font-bold uppercase tracking-widest text-xs transition-all hover:bg-gold hover:text-black"
           >
-            Learn More →
+            Detailed Information
+            <HiOutlineArrowNarrowRight className="text-lg group-hover:translate-x-1 transition-transform" />
           </Link>
         </motion.div>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {sections.map((section, i) => {
             const Icon = section.icon;
             return (
@@ -114,59 +99,38 @@ export default function KeyInformation() {
                 key={i}
                 initial={{ opacity: 0, y: 40 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.65, delay: i * 0.1 }}
-                className="glass-card p-7 group transition-all duration-300 cursor-default"
-                style={{
-                  borderColor: section.borderColor,
-                  background: "rgba(4,11,35,0.6)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = `rgba(4,11,35,0.8)`;
-                  e.currentTarget.style.boxShadow = `0 0 28px ${section.glowColor}, 0 8px 32px rgba(0,0,0,0.4)`;
-                  e.currentTarget.style.transform = "translateY(-3px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(4,11,35,0.6)";
-                  e.currentTarget.style.boxShadow = "none";
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="relative group p-1 rounded-[2rem] overflow-hidden"
               >
-                <div className="flex items-start gap-4">
-                  {/* Icon badge */}
-                  <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
-                    style={{
-                      background: section.glowColor,
-                      border: `1px solid ${section.borderColor}`,
-                      color: section.accentColor,
-                    }}
-                  >
-                    <Icon size={20} />
-                  </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative bg-white/5 backdrop-blur-md p-10 rounded-[1.9rem] border border-white/5 h-full transition-transform duration-500 group-hover:-translate-y-1">
+                  <div className="flex flex-col md:flex-row gap-8">
+                    {/* Icon Badge */}
+                    <div 
+                      className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                      style={{ background: `${section.glowColor}`, border: `1px solid ${section.borderColor}`, color: section.accentColor }}
+                    >
+                      <Icon size={28} />
+                    </div>
 
-                  <div>
-                    <h3
-                      className="font-bold mb-2"
-                      style={{
-                        fontFamily: "Cinzel, serif",
-                        fontSize: "clamp(0.9rem, 1.6vw, 1rem)",
-                        color: section.accentColor,
-                        letterSpacing: "0.05em",
-                      }}
-                    >
-                      {section.title}
-                    </h3>
-                    <p
-                      className="leading-relaxed"
-                      style={{
-                        fontFamily: "Nunito, sans-serif",
-                        fontSize: "clamp(0.82rem, 1.3vw, 0.9rem)",
-                        color: "#8899b8",
-                      }}
-                    >
-                      {section.content}
-                    </p>
+                    <div>
+                      <h3
+                        className="text-xl font-bold mb-4 uppercase tracking-widest"
+                        style={{
+                          fontFamily: "Orbitron, sans-serif",
+                          color: section.accentColor,
+                        }}
+                      >
+                        {section.title}
+                      </h3>
+                      <p className="text-gray-400 text-lg leading-relaxed">
+                        {section.content}
+                      </p>
+                    </div>
                   </div>
+                  
+                  {/* Decorative corner */}
+                  <div className="absolute bottom-4 right-4 w-12 h-12 border-b border-r border-white/10 rounded-br-2xl" />
                 </div>
               </motion.div>
             );

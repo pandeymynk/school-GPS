@@ -3,55 +3,136 @@ import { motion } from "framer-motion";
 import { IoIosClose, IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 const imageSections = {
-  Events: [
-    "/images/school1.jpeg", "/images/school6.jpeg", "/images/school7.jpeg",
-    "/images/school10.jpeg", "/images/school26.jpeg", "/images/school29.jpeg",
-    "/images/school31.jpeg",
-  ],
-  Campus: [
-    "/images/school41.jpeg", "/images/school40.jpeg", "/images/school3.jpeg",
-    "/images/school8.jpeg", "/images/school13.jpeg", "/images/school14.jpeg",
-    "/images/school15.jpeg", "/images/school19.jpeg", "/images/school20.jpeg",
-    "/images/school27.jpeg", "/images/school32.jpeg", "/images/school38.jpeg",
+  "Latest Highlights": [
+    "/renamed_website_images/parade-training.jpg",
+    "/renamed_website_images/infrastructure-section-screenshot.jpg",
+    "/renamed_website_images/infrastructure-section-mobile.jpg",
+    "/renamed_website_images/campus-palm-trees.jpg",
+    "/renamed_website_images/smart-classroom.jpg",
+    "/renamed_website_images/library-reading-1.jpg",
+    "/renamed_website_images/music-guitar-class-1.jpg",
+    "/renamed_website_images/sports-activities-001.jpg",
   ],
   Laboratries: [
-    "/images/school4.jpeg", "/images/school12.jpeg", "/images/school13.jpeg",
-    "/images/school18.jpeg", "/images/school19.jpeg", "/images/school20.jpeg",
-    "/images/school21.jpeg", "/images/school22.jpeg", "/images/school23.jpeg",
-    "/images/school28.jpeg", "/images/school33.jpeg", "/images/school39.jpeg",
+    "/renamed_website_images/smart-classroom-session-2.jpg",
+    "/renamed_website_images/smart-classroom-session-3.jpg",
+    "/renamed_website_images/smart-classes-mobile.jpg",
+    "/renamed_website_images/library-reading-2.jpg",
+    "/renamed_website_images/library-reading-3.jpg",
+    "/renamed_website_images/physics-lab-1.jpg",
+    "/renamed_website_images/physics-lab-2.jpg",
+    "/renamed_website_images/physics-lab-3.jpg",
+    "/renamed_website_images/physics-lab-4.jpg",
+    "/renamed_website_images/laboratory-gallery-01.jpg",
+    "/renamed_website_images/laboratory-gallery-02.jpg",
+    "/renamed_website_images/laboratory-gallery-03.jpg",
+    "/renamed_website_images/laboratory-gallery-04.jpg",
+    "/renamed_website_images/laboratory-gallery-05.jpg",
+    "/renamed_website_images/laboratory-gallery-06.jpg",
+    "/renamed_website_images/laboratory-gallery-07.jpg",
+    "/renamed_website_images/laboratory-gallery-08.jpg",
+    "/renamed_website_images/laboratory-gallery-09.jpg",
+    "/renamed_website_images/laboratory-gallery-10.jpg",
+    "/renamed_website_images/laboratory-gallery-11.jpg",
+    "/renamed_website_images/laboratory-gallery-12.jpg",
   ],
-  Sports: [
-    "/images/school42.jpeg", "/images/school43.jpeg", "/images/school45.jpeg",
-    "/images/school46.jpeg", "/images/school47.jpeg", "/images/school48.jpeg",
-    "/images/school49.jpeg", "/images/school50.jpeg", "/images/school51.jpeg",
-    "/images/school52.jpeg", "/images/school53.jpeg", "/images/school54.jpeg",
-    "/images/school55.jpeg", "/images/school56.jpeg", "/images/school57.jpeg",
-    "/images/school58.jpeg", "/images/school59.jpeg", "/images/school60.jpeg",
-    "/images/school61.jpeg", "/images/school62.jpeg", "/images/school63.jpeg",
-    "/images/school64.jpeg", "/images/school65.jpeg", "/images/school66.jpeg",
-    "/images/school67.jpeg", "/images/school68.jpeg", "/images/school69.jpeg",
+  Campus: [
+    "/renamed_website_images/campus-palm-trees.jpg",
+    "/renamed_website_images/infrastructure-lobby-2.jpg",
+    "/renamed_website_images/hostel-room.jpg",
+    "/renamed_website_images/infrastructure-section-mobile.jpg",
+    "/renamed_website_images/infrastructure-section-screenshot.jpg",
+    "/renamed_website_images/school-library-mobile.jpg",
+    "/renamed_website_images/library-reading-1.jpg",
+    "/renamed_website_images/smart-classroom.jpg",
+    "/renamed_website_images/smart-classroom-session-2.jpg",
+    "/renamed_website_images/smart-classroom-session-3.jpg",
+    "/renamed_website_images/parade-training.jpg",
+    "/renamed_website_images/sports-activities-001.jpg",
+    "/renamed_website_images/music-guitar-class-2.jpg",
+    "/renamed_website_images/school-transport-bus-1.jpg",
+    "/renamed_website_images/school-transport-bus-2.jpg",
+    "/renamed_website_images/music-drums-class.jpg",
+  ],
+  Events: [
+    "/renamed_website_images/parade-training.jpg",
+    "/renamed_website_images/sports-activities-001.jpg",
+    "/renamed_website_images/music-drums-class.jpg",
+    "/renamed_website_images/music-drums-class-2.jpg",
+    "/renamed_website_images/smart-classroom.jpg",
+    "/renamed_website_images/library-reading-1.jpg",
+    "/renamed_website_images/campus-palm-trees.jpg",
+  ],
+  "Sports Activities": [
+    "/renamed_website_images/sports-activities-001.jpg",
+    "/renamed_website_images/sports-activities-kabaddi-2.jpg",
+    "/renamed_website_images/sports-activities-kabaddi-3.jpg",
+    "/renamed_website_images/sports-activities-kabaddi-4.jpg",
+    "/renamed_website_images/parade-training.jpg",
+    "/renamed_website_images/campus-palm-trees.jpg",
+    "/renamed_website_images/smart-classroom.jpg",
+    "/renamed_website_images/library-reading-2.jpg",
+    "/renamed_website_images/music-guitar-class-3.jpg",
+    "/renamed_website_images/music-drums-class.jpg",
+    "/renamed_website_images/music-drums-class-2.jpg",
+    "/renamed_website_images/infrastructure-section-mobile.jpg",
+    "/renamed_website_images/infrastructure-section-screenshot.jpg",
+    "/renamed_website_images/hostel-room.jpg",
+    "/renamed_website_images/infrastructure-lobby-2.jpg",
+    "/renamed_website_images/school-transport-bus-1.jpg",
+    "/renamed_website_images/school-transport-bus-2.jpg",
+    "/renamed_website_images/smart-classroom-session-2.jpg",
+    "/renamed_website_images/smart-classroom-session-3.jpg",
+    "/renamed_website_images/school-library-mobile.jpg",
+    "/renamed_website_images/sports-activities-gallery-01.jpg",
+    "/renamed_website_images/sports-activities-gallery-02.jpg",
+    "/renamed_website_images/sports-activities-gallery-03.jpg",
+    "/renamed_website_images/sports-activities-gallery-04.jpg",
+    "/renamed_website_images/sports-activities-gallery-05.jpg",
+    "/renamed_website_images/sports-activities-gallery-06.jpg",
+    "/renamed_website_images/sports-activities-gallery-07.jpg",
+    "/renamed_website_images/sports-activities-gallery-08.jpg",
+    "/renamed_website_images/sports-activities-gallery-09.jpg",
   ],
   Trips: [
-    "/images/school71.jpeg", "/images/school72.jpeg", "/images/school76.jpeg",
-    "/images/school74.jpeg", "/images/school76.jpeg", "/images/school78.jpeg",
-    "/images/school89.jpeg", "/images/school90.jpeg", "/images/school91.jpeg",
-    "/images/school92.jpeg", "/images/school93.jpeg", "/images/school96.jpeg",
-    "/images/school98.jpeg", "/images/school100.jpeg",
+    "/renamed_website_images/school-transport-bus-1.jpg",
+    "/renamed_website_images/school-transport-bus-2.jpg",
+    "/renamed_website_images/parade-training.jpg",
+    "/renamed_website_images/hostel-room.jpg",
+    "/renamed_website_images/campus-palm-trees.jpg",
+    "/renamed_website_images/infrastructure-lobby-2.jpg",
+    "/renamed_website_images/infrastructure-section-screenshot.jpg",
+    "/renamed_website_images/smart-classes-mobile.jpg",
+    "/renamed_website_images/library-reading-1.jpg",
+    "/renamed_website_images/trip-gallery-01.jpg",
+    "/renamed_website_images/trip-gallery-02.jpg",
+    "/renamed_website_images/trip-gallery-03.jpg",
+    "/renamed_website_images/trip-gallery-04.jpg",
+    "/renamed_website_images/trip-gallery-05.jpg",
   ],
   Videos: [
-    "/images/school102.mp4", "/images/school103.mp4", "/images/school104.mp4",
-    "/images/school105.mp4", "/images/school106.mp4", "/images/school107.mp4",
-    "/images/school108.mp4", "/images/school109.mp4", "/images/school110.mp4",
-    "/images/school111.mp4", "/images/school112.mp4", "/images/school113.mp4",
-    "/images/school114.mp4",
+    "/renamed_website_images/gallery-video-01.mp4",
+    "/renamed_website_images/gallery-video-02.mp4",
+    "/renamed_website_images/gallery-video-03.mp4",
+    "/renamed_website_images/gallery-video-04.mp4",
+    "/renamed_website_images/gallery-video-05.mp4",
+    "/renamed_website_images/gallery-video-06.mp4",
+    "/renamed_website_images/gallery-video-07.mp4",
+    "/renamed_website_images/gallery-video-08.mp4",
+    "/renamed_website_images/gallery-video-09.mp4",
+    "/renamed_website_images/gallery-video-10.mp4",
+    "/renamed_website_images/gallery-video-11.mp4",
+    "/renamed_website_images/gallery-video-12.mp4",
+    "/renamed_website_images/gallery-video-13.mp4",
   ],
 };
 
 const sectionAccents = {
+  "Latest Highlights": "#f4c842",
   Events: "#f4c842",
   Campus: "#3b82f6",
   Laboratries: "#22c55e",
-  Sports: "#06b6d4",
+  "Sports Activities": "#06b6d4",
   Trips: "#8b5cf6",
   Videos: "#f97316",
 };
@@ -84,7 +165,10 @@ const Gallery = () => {
   const scroll = (key, direction) => {
     const el = scrollRefs.current[key];
     if (el) {
-      el.scrollBy({ left: direction === "right" ? 320 : -320, behavior: "smooth" });
+      el.scrollBy({
+        left: direction === "right" ? 320 : -320,
+        behavior: "smooth",
+      });
       setTimeout(checkScroll, 350);
     }
   };
@@ -99,13 +183,18 @@ const Gallery = () => {
       {/* Ambient */}
       <div
         className="absolute top-0 left-0 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(244,200,66,0.05) 0%, transparent 70%)" }}
+        style={{
+          background:
+            "radial-gradient(circle, rgba(244,200,66,0.05) 0%, transparent 70%)",
+        }}
       />
 
       <div className="max-w-7xl mx-auto">
         {/* Page Header */}
         <div className="pt-14 pb-12">
-          <span className="section-badge mb-5 inline-flex">Memories & Moments</span>
+          <span className="section-badge mb-5 inline-flex">
+            Memories & Moments
+          </span>
           <h1
             className="uppercase tracking-wide"
             style={{
@@ -157,9 +246,13 @@ const Gallery = () => {
                       ? "rgba(2,8,16,0.85)"
                       : "rgba(2,8,16,0.4)",
                     border: `1px solid ${scrollStates[sectionTitle]?.canScrollLeft ? accent + "44" : "rgba(255,255,255,0.1)"}`,
-                    color: scrollStates[sectionTitle]?.canScrollLeft ? accent : "rgba(255,255,255,0.25)",
+                    color: scrollStates[sectionTitle]?.canScrollLeft
+                      ? accent
+                      : "rgba(255,255,255,0.25)",
                     backdropFilter: "blur(8px)",
-                    cursor: scrollStates[sectionTitle]?.canScrollLeft ? "pointer" : "default",
+                    cursor: scrollStates[sectionTitle]?.canScrollLeft
+                      ? "pointer"
+                      : "default",
                   }}
                   onClick={() => scroll(sectionTitle, "left")}
                 >
@@ -204,8 +297,10 @@ const Gallery = () => {
                           e.currentTarget.style.boxShadow = `0 0 20px ${accent}22, 0 8px 30px rgba(0,0,0,0.4)`;
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                          e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,0,0,0.3)";
+                          e.currentTarget.style.borderColor =
+                            "rgba(255,255,255,0.08)";
+                          e.currentTarget.style.boxShadow =
+                            "0 4px 20px rgba(0,0,0,0.3)";
                         }}
                       />
                     );
@@ -220,9 +315,13 @@ const Gallery = () => {
                       ? "rgba(2,8,16,0.85)"
                       : "rgba(2,8,16,0.4)",
                     border: `1px solid ${scrollStates[sectionTitle]?.canScrollRight ? accent + "44" : "rgba(255,255,255,0.1)"}`,
-                    color: scrollStates[sectionTitle]?.canScrollRight ? accent : "rgba(255,255,255,0.25)",
+                    color: scrollStates[sectionTitle]?.canScrollRight
+                      ? accent
+                      : "rgba(255,255,255,0.25)",
                     backdropFilter: "blur(8px)",
-                    cursor: scrollStates[sectionTitle]?.canScrollRight ? "pointer" : "default",
+                    cursor: scrollStates[sectionTitle]?.canScrollRight
+                      ? "pointer"
+                      : "default",
                   }}
                   onClick={() => scroll(sectionTitle, "right")}
                 >
@@ -238,7 +337,10 @@ const Gallery = () => {
       {selectedImage && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: "rgba(2,8,16,0.92)", backdropFilter: "blur(12px)" }}
+          style={{
+            background: "rgba(2,8,16,0.92)",
+            backdropFilter: "blur(12px)",
+          }}
           onClick={() => setSelectedImage(null)}
         >
           <motion.div
@@ -277,7 +379,8 @@ const Gallery = () => {
               className="max-w-full max-h-[80vh] object-contain rounded-xl"
               style={{
                 border: "1px solid rgba(244,200,66,0.15)",
-                boxShadow: "0 0 60px rgba(244,200,66,0.1), 0 20px 60px rgba(0,0,0,0.7)",
+                boxShadow:
+                  "0 0 60px rgba(244,200,66,0.1), 0 20px 60px rgba(0,0,0,0.7)",
               }}
             />
           </motion.div>

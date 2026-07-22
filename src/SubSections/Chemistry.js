@@ -1,24 +1,30 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+
+const backgroundImages = [
+  "/renamed_website_images/chemistry-lab-1.jpg",
+  "/renamed_website_images/chemistry-lab-2.jpg",
+];
 
 const cards = [
   {
-    img: "/images/chemistry.jpg",
+    img: "/renamed_website_images/chemistry-lab-1.jpg",
     title: "Organic Chemistry",
     desc: "Explore carbon compounds, reactions, mechanisms, and hands-on organic experiments in our modern lab setup.",
     accent: "#3b82f6",
     border: "rgba(59,130,246,0.2)",
   },
   {
-    img: "/images/bio.jpg",
+    img: "/renamed_website_images/chemistry-lab-2.jpg",
     title: "Inorganic Chemistry",
     desc: "Learn about elements, salts, metals, and conduct color reaction experiments to understand periodic trends.",
     accent: "#22c55e",
     border: "rgba(34,197,94,0.2)",
   },
   {
-    img: "/images/chemistry.jpg",
+    img: "/renamed_website_images/chemistry-lab-1.jpg",
     title: "Physical Chemistry",
     desc: "Dive into kinetics, thermodynamics, and conduct lab-based evaluations to reinforce theoretical principles.",
     accent: "#f97316",
@@ -27,18 +33,39 @@ const cards = [
 ];
 
 const ChemistryLab = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section
-      className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden"
-      style={{
-        backgroundImage: "url('/images/chemistry.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
+      {/* Background Slideshow */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentImageIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${backgroundImages[currentImageIndex]}')`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
       {/* Dark overlay */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 z-1"
         style={{ background: "rgba(2,8,16,0.88)" }}
       />
 

@@ -43,207 +43,136 @@ const stats = [
 const Certification = () => {
   return (
     <section
-      className="relative py-20 px-6 overflow-hidden"
-      style={{ background: "#020810" }}
+      className="relative py-24 px-6 overflow-hidden bg-[#020810]"
     >
-      {/* Top divider */}
-      <div className="cosmic-divider w-full mb-16" />
-
-      {/* Decorative nebula blobs */}
-      <div
-        className="absolute top-0 left-0 w-72 h-72 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        className="absolute bottom-0 right-0 w-72 h-72 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(244,200,66,0.06) 0%, transparent 70%)",
-        }}
-      />
-
-      {/* Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-        className="text-center mb-14"
-      >
-        <div className="flex justify-center mb-4">
-          <span className="section-badge">Our Achievements</span>
-        </div>
-        <h2
-          className="uppercase tracking-widest mb-4"
-          style={{
-            fontFamily: "Orbitron, sans-serif",
-            fontWeight: 800,
-            fontSize: "clamp(1.6rem, 3.5vw, 2.6rem)",
-            color: "#f0f5ff",
-          }}
-        >
-          Galaxy at a Glance
-        </h2>
-        <p
-          className="max-w-xl mx-auto leading-relaxed"
-          style={{
-            fontFamily: "Nunito, sans-serif",
-            fontSize: "clamp(0.85rem, 1.5vw, 1rem)",
-            color: "#8899b8",
-          }}
-        >
-          Over the years, Galaxy Star Public School has maintained excellence
-          in education and continues to be a trusted choice for families.
-        </p>
-      </motion.div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-        {stats.map((item, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.12 }}
-            viewport={{ once: true }}
-            className="glass-card p-7 text-center group cursor-default transition-all duration-300"
-            style={{ borderColor: item.borderColor }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.boxShadow = `0 0 30px ${item.glow}, 0 8px 32px rgba(0,0,0,0.4)`;
-              e.currentTarget.style.transform = "translateY(-4px)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.boxShadow = "none";
-              e.currentTarget.style.transform = "translateY(0)";
-            }}
-          >
-            {/* Icon */}
-            <div
-              className="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center"
-              style={{
-                background: `rgba(${item.accent.replace("rgba(", "").replace(")", "")
-                  .split(",")
-                  .slice(0, 3)
-                  .join(",")}, 0.12)`,
-                border: `1px solid ${item.borderColor}`,
-                color: item.accent,
-                boxShadow: `0 0 14px ${item.glow}`,
-              }}
-            >
-              {item.icon}
-            </div>
-
-            {/* Number */}
-            <div
-              className="text-4xl font-black mb-2"
-              style={{
-                fontFamily: "Orbitron, sans-serif",
-                color: item.accent,
-                textShadow: `0 0 20px ${item.glow}`,
-              }}
-            >
-              {item.number}
-            </div>
-
-            {/* Label */}
-            <p
-              className="text-sm font-semibold tracking-wide"
-              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8" }}
-            >
-              {item.label}
-            </p>
-          </motion.div>
-        ))}
+      {/* Background Decor */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-900/20 blur-[120px] rounded-full" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-purple-900/10 blur-[120px] rounded-full" />
       </div>
 
-      {/* FAP National Award Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.2 }}
-        viewport={{ once: true }}
-        className="max-w-6xl mx-auto mt-10"
-      >
-        <div
-          className="relative overflow-hidden rounded-2xl px-8 py-7 flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left"
-          style={{
-            background: "linear-gradient(135deg, rgba(244,200,66,0.1) 0%, rgba(244,200,66,0.04) 50%, rgba(99,102,241,0.08) 100%)",
-            border: "1px solid rgba(244,200,66,0.35)",
-            boxShadow: "0 0 40px rgba(244,200,66,0.08), 0 8px 32px rgba(0,0,0,0.4)",
-          }}
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="text-center mb-20"
         >
-          {/* Shimmer line top */}
-          <div
-            className="absolute top-0 left-0 right-0 h-px"
-            style={{ background: "linear-gradient(90deg, transparent, rgba(244,200,66,0.6), transparent)" }}
-          />
-          {/* Glow blob */}
-          <div
-            className="absolute -right-10 -top-10 w-40 h-40 pointer-events-none"
-            style={{ background: "radial-gradient(circle, rgba(244,200,66,0.1) 0%, transparent 70%)" }}
-          />
-
-          {/* Trophy icon */}
-          <div
-            className="w-16 h-16 rounded-full flex items-center justify-center flex-shrink-0 mx-auto sm:mx-0"
+          <span className="section-badge mb-6">Excellence & Recognition</span>
+          <h2
+            className="font-black uppercase tracking-tight mb-6"
             style={{
-              background: "rgba(244,200,66,0.12)",
-              border: "1px solid rgba(244,200,66,0.4)",
-              boxShadow: "0 0 24px rgba(244,200,66,0.2)",
-              color: "#f4c842",
+              fontFamily: "Orbitron, sans-serif",
+              fontSize: "clamp(2rem, 4vw, 3.5rem)",
+              color: "#ffffff",
             }}
           >
-            <FaMedal size={28} />
-          </div>
-
-          {/* Text */}
-          <div className="flex-1">
-            <div
-              className="font-black uppercase tracking-widest mb-1"
-              style={{
-                fontFamily: "Orbitron, sans-serif",
-                fontSize: "clamp(1rem, 2vw, 1.4rem)",
-                color: "#f4c842",
-                textShadow: "0 0 20px rgba(244,200,66,0.4)",
-              }}
-            >
-              2× FAP National Award Winner
-            </div>
-            <p
-              style={{
-                fontFamily: "Nunito, sans-serif",
-                fontSize: "clamp(0.8rem, 1.4vw, 0.92rem)",
-                color: "#8899b8",
-              }}
-            >
-              Proud recipients of the prestigious FAP National Award — twice recognised for outstanding contribution to education and student development at the national level.
-            </p>
-          </div>
-
-          {/* Right badge */}
-          <div
-            className="flex-shrink-0 flex flex-col items-center gap-1 px-5 py-3 rounded-xl"
-            style={{ border: "1px solid rgba(244,200,66,0.25)", background: "rgba(244,200,66,0.07)" }}
+            Academic <span className="text-gold">Milestones</span>
+          </h2>
+          <div className="w-24 h-1.5 bg-gold mx-auto rounded-full mb-8" />
+          <p
+            className="max-w-2xl mx-auto text-gray-400 font-medium leading-relaxed"
+            style={{ fontSize: "clamp(1rem, 1.2vw, 1.15rem)" }}
           >
-            <span
-              style={{ fontFamily: "Orbitron, sans-serif", fontWeight: 900, fontSize: "1.6rem", color: "#f4c842", lineHeight: 1 }}
-            >
-              ×2
-            </span>
-            <span
-              style={{ fontFamily: "Nunito, sans-serif", fontSize: "0.7rem", color: "#8899b8", letterSpacing: "0.1em", textTransform: "uppercase" }}
-            >
-              National
-            </span>
-          </div>
-        </div>
-      </motion.div>
+            A legacy of academic brilliance and holistic development. Galaxy Star Public School 
+            stands as a beacon of quality education and national recognition.
+          </p>
+        </motion.div>
 
-      {/* Bottom divider */}
-      <div className="cosmic-divider w-full mt-16" />
+        {/* Stats Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+          {stats.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              viewport={{ once: true }}
+              className="relative group"
+            >
+              <div className="absolute inset-0 bg-gold/5 blur-xl rounded-2xl group-hover:bg-gold/10 transition-colors" />
+              <div className="relative glass-card-gold p-10 text-center border border-white/5 group-hover:border-gold/30 transition-all duration-500">
+                <div 
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
+                  style={{ background: "rgba(244,200,66,0.1)", border: "1px solid rgba(244,200,66,0.2)" }}
+                >
+                  <div className="text-gold">{item.icon}</div>
+                </div>
+                <h3 className="text-4xl font-black text-white mb-2" style={{ fontFamily: "Orbitron, sans-serif" }}>
+                  {item.number}
+                </h3>
+                <p className="text-gold/80 font-bold uppercase tracking-widest text-xs">
+                  {item.label}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* National Award Banner */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="relative overflow-hidden rounded-[2rem] p-1 border border-white/10"
+          style={{ background: "rgba(255,255,255,0.02)" }}
+        >
+          <div className="relative overflow-hidden rounded-[1.8rem] bg-[#040b1f] p-8 md:p-12 flex flex-col lg:flex-row items-center gap-10">
+            {/* Animated Glow in background */}
+            <div className="absolute -right-20 -top-20 w-80 h-80 bg-gold/10 blur-[80px] rounded-full animate-pulse" />
+            
+            <div className="relative z-10 lg:w-2/3">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-14 h-14 bg-gold rounded-full flex items-center justify-center text-[#020810]">
+                  <FaMedal size={30} />
+                </div>
+                <h4 className="text-gold font-black uppercase tracking-[0.2em] text-sm md:text-base">
+                  National Distinction
+                </h4>
+              </div>
+              <h3 
+                className="text-3xl md:text-5xl font-black text-white mb-6 leading-tight"
+                style={{ fontFamily: "Orbitron, sans-serif" }}
+              >
+                2× FAP <span className="text-shimmer">National Award</span> Winner
+              </h3>
+              <p className="text-gray-400 text-lg leading-relaxed mb-8">
+                Recognized at the highest level for our commitment to educational innovation, 
+                infrastructure excellence, and consistent student achievement on a national scale.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <span className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-bold uppercase tracking-widest text-gray-300">
+                  Best Infrastructure
+                </span>
+                <span className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-bold uppercase tracking-widest text-gray-300">
+                  Academic Innovation
+                </span>
+                <span className="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-xs font-bold uppercase tracking-widest text-gray-300">
+                  Leadership Excellence
+                </span>
+              </div>
+            </div>
+
+            <div className="relative lg:w-1/3 flex justify-center">
+              <div className="relative w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+                <div className="absolute inset-0 border-4 border-gold/20 rounded-full border-dashed animate-[spin_20s_linear_infinite]" />
+                <div className="absolute inset-4 border-2 border-gold/40 rounded-full" />
+                <div className="text-center">
+                  <span className="block text-6xl md:text-8xl font-black text-gold mb-2" style={{ fontFamily: "Orbitron, sans-serif" }}>
+                    ×2
+                  </span>
+                  <span className="block text-sm md:text-base font-bold text-white uppercase tracking-[0.3em]">
+                    Awards
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 };

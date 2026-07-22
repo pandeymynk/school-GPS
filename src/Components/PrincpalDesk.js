@@ -4,173 +4,109 @@ import { FaGraduationCap } from "react-icons/fa";
 
 const PrincipalDesk = () => {
   return (
-    <section className="relative py-24 px-6 md:px-16 overflow-hidden">
-      {/* Ambient nebula glow */}
-      <div
-        className="absolute left-0 top-1/2 -translate-y-1/2 w-80 h-80 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 70%)",
-        }}
-      />
+    <section className="relative py-24 px-6 md:px-16 overflow-hidden bg-[#020810]">
+      {/* Subtle cosmic background */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
-        {/* ── Photo side ── */}
-        <motion.div
-          initial={{ opacity: 0, x: -40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85 }}
-          viewport={{ once: true }}
-          className="relative flex justify-center"
-        >
-          {/* Outer decorative ring */}
-          <div
-            className="absolute inset-[-16px] rounded-2xl pointer-events-none"
-            style={{
-              border: "1px solid rgba(244,200,66,0.12)",
-            }}
-          />
-          {/* Corner accent dots */}
-          {[
-            { top: "-8px", left: "-8px" },
-            { top: "-8px", right: "-8px" },
-            { bottom: "-8px", left: "-8px" },
-            { bottom: "-8px", right: "-8px" },
-          ].map((pos, i) => (
-            <div
-              key={i}
-              className="absolute w-3 h-3 rounded-full"
-              style={{
-                ...pos,
-                background: "#f4c842",
-                boxShadow: "0 0 8px rgba(244,200,66,0.7)",
-                zIndex: 2,
-              }}
-            />
-          ))}
-          {/* Photo */}
-          <div
-            className="relative overflow-hidden rounded-xl w-full"
-            style={{
-              border: "1px solid rgba(244,200,66,0.18)",
-              boxShadow:
-                "0 0 40px rgba(99,102,241,0.15), 0 16px 48px rgba(0,0,0,0.5)",
-            }}
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid lg:grid-cols-12 gap-16 items-center">
+          {/* ── Photo Section ── */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 relative"
           >
-            <img
-              src="/images/school5.jpeg"
-              alt="Principal"
-              className="w-full h-auto object-cover block"
-              style={{ maxHeight: "480px", objectPosition: "top" }}
-            />
-            {/* Overlay gradient at bottom */}
-            <div
-              className="absolute bottom-0 left-0 right-0 h-24"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(2,8,16,0.8), transparent)",
-              }}
-            />
-          </div>
-        </motion.div>
+            <div className="relative group">
+              {/* Decorative Frame */}
+              <div className="absolute -inset-4 border border-gold/20 rounded-2xl group-hover:border-gold/40 transition-colors duration-500" />
+              <div className="absolute -inset-1 bg-gradient-to-tr from-gold/20 to-transparent blur-sm rounded-2xl" />
 
-        {/* ── Message side ── */}
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.85, delay: 0.15 }}
-          viewport={{ once: true }}
-        >
-          <div className="glass-card-gold p-8 md:p-10 relative overflow-hidden">
-            {/* Top-right decorative glow */}
-            <div
-              className="absolute top-0 right-0 w-40 h-40 pointer-events-none"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(244,200,66,0.07) 0%, transparent 70%)",
-              }}
-            />
-
-            {/* Icon badge */}
-            <div className="flex items-center gap-4 mb-6">
-              <div
-                className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{
-                  background: "rgba(244,200,66,0.12)",
-                  border: "1px solid rgba(244,200,66,0.28)",
-                }}
-              >
-                <FaGraduationCap
-                  size={20}
-                  style={{ color: "#f4c842" }}
+              {/* Main Image */}
+              <div className="relative rounded-xl overflow-hidden shadow-2xl border border-white/10">
+                <img
+                  src="/renamed_website_images/principal-vandana-prabhakar.jpg"
+                  alt="Principal"
+                  className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105"
+                  style={{ maxHeight: "550px" }}
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#020810]/80 via-transparent to-transparent" />
+
+                {/* Image Caption Overlay */}
+                <div className="absolute bottom-6 left-6 right-6">
+                  <h4 className="text-gold font-black uppercase tracking-widest text-sm mb-1">
+                    Leadership Excellence
+                  </h4>
+                  <p className="text-white text-lg font-bold">
+                    Mrs. Vandana Prabhakar
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2
-                  className="font-black uppercase tracking-wide"
-                  style={{
-                    fontFamily: "Orbitron, sans-serif",
-                    fontSize: "clamp(0.9rem, 2vw, 1.15rem)",
-                    color: "#f0f5ff",
-                  }}
-                >
-                  From the Principal's Desk
-                </h2>
-                <p
-                  className="text-sm font-semibold mt-0.5"
-                  style={{ fontFamily: "Nunito, sans-serif", color: "#f4c842" }}
-                >
-                  Mrs. Vandana Prabhakar
+            </div>
+          </motion.div>
+
+          {/* ── Message Section ── */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="lg:col-span-7"
+          >
+            <div className="relative">
+              <span className="section-badge mb-6">Leadership Message</span>
+              <h2
+                className="text-4xl md:text-5xl font-black text-white mb-8 leading-tight"
+                style={{ fontFamily: "Orbitron, sans-serif" }}
+              >
+                From the <span className="text-gold">Principal's</span> Desk
+              </h2>
+
+              <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
+                <p className="relative pl-8 border-l-2 border-gold/30">
+                  <span className="absolute left-0 top-0 text-gold text-4xl opacity-50 font-serif">
+                    "
+                  </span>
+                  I warmly welcome you to Galaxy Star Public School, where every
+                  child is encouraged to dream big, think deeply, and grow into
+                  confident, compassionate individuals.
+                </p>
+                <p>
+                  Our dedicated team of educators works tirelessly to create an
+                  environment that is safe, inclusive, and inspiring. We focus
+                  not only on academic excellence but also on nurturing
+                  creativity, critical thinking, and strong values.
+                </p>
+                <p>
+                  At Galaxy Star, we see each child as a star in our galaxy —
+                  bright, unique, and full of promise. Together with our parents
+                  and community, we aim to shape young minds into responsible,
+                  resilient individuals ready to lead with integrity and
+                  kindness.
                 </p>
               </div>
+
+              {/* Official Seal / Signature */}
+              <div className="mt-12 flex items-center gap-6 p-6 rounded-2xl bg-white/5 border border-white/10">
+                <div className="w-16 h-16 rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+                  <FaGraduationCap size={32} />
+                </div>
+                <div>
+                  <p
+                    className="text-white font-bold text-xl uppercase tracking-widest"
+                    style={{ fontFamily: "Orbitron, sans-serif" }}
+                  >
+                    Vandana Prabhakar
+                  </p>
+                  <p className="text-gold font-medium uppercase tracking-widest text-xs">
+                    Principal, Galaxy Star Public School
+                  </p>
+                </div>
+              </div>
             </div>
-
-            {/* Divider */}
-            <div className="cosmic-divider mb-6" />
-
-            {/* Message paragraphs */}
-            {[
-              "I warmly welcome you to Galaxy Star Public School, where every child is encouraged to dream big, think deeply, and grow into confident, compassionate individuals.",
-              "Our dedicated team of educators works tirelessly to create an environment that is safe, inclusive, and inspiring. We focus not only on academic excellence but also on nurturing creativity, critical thinking, and strong values.",
-              "At Galaxy Star, we see each child as a star in our galaxy — bright, unique, and full of promise. Together with our parents and community, we aim to shape young minds into responsible, resilient individuals ready to lead with integrity and kindness.",
-            ].map((text, i) => (
-              <p
-                key={i}
-                className="leading-relaxed mb-4 last:mb-0"
-                style={{
-                  fontFamily: "Nunito, sans-serif",
-                  fontSize: "clamp(0.85rem, 1.4vw, 0.95rem)",
-                  color: "#94a3b8",
-                }}
-              >
-                {text}
-              </p>
-            ))}
-
-            {/* Signature line */}
-            <div
-              className="mt-7 pt-5"
-              style={{ borderTop: "1px solid rgba(244,200,66,0.12)" }}
-            >
-              <span
-                className="text-sm font-bold"
-                style={{
-                  fontFamily: "Cinzel, serif",
-                  color: "rgba(244,200,66,0.7)",
-                  letterSpacing: "0.1em",
-                }}
-              >
-                — Vandana Prabhakar
-              </span>
-              <span
-                className="block text-xs mt-0.5"
-                style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8" }}
-              >
-                Principal, Galaxy Star Public School
-              </span>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

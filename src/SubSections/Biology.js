@@ -1,14 +1,45 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
+
+const backgroundImages = ["/renamed_website_images/biology-lab-1.jpg"];
 
 const BiologyLab = () => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentImageIndex(
+        (prevIndex) => (prevIndex + 1) % backgroundImages.length,
+      );
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative min-h-screen py-24 px-6 md:px-16 pt-[90px] overflow-hidden">
-      {/* Ambient glow */}
+      {/* Background Slideshow */}
+      <div className="absolute inset-0 z-0">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentImageIndex}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.5 }}
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `url('${backgroundImages[currentImageIndex]}')`,
+            }}
+          />
+        </AnimatePresence>
+      </div>
+
+      {/* Dark overlay */}
       <div
-        className="absolute top-0 right-0 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(34,197,94,0.07) 0%, transparent 70%)" }}
+        className="absolute inset-0 z-1"
+        style={{ background: "rgba(2,8,16,0.88)" }}
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -39,25 +70,40 @@ const BiologyLab = () => {
           className="glass-card p-8 mb-10 grid md:grid-cols-2 gap-8 items-start"
           style={{ borderColor: "rgba(34,197,94,0.2)" }}
         >
-          <div className="overflow-hidden rounded-xl">
+          <div className="overflow-hidden rounded-xl h-64">
             <img
-              src="/images/chemistry.jpg"
+              src="/renamed_website_images/biology-lab-1.jpg"
               alt="Biology Lab"
-              className="w-full h-auto object-cover"
+              className="w-full h-full object-cover"
             />
           </div>
           <div>
             <p
               className="leading-relaxed mb-4"
-              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.95rem" }}
+              style={{
+                fontFamily: "Nunito, sans-serif",
+                color: "#8899b8",
+                fontSize: "0.95rem",
+              }}
             >
-              Our Biology Lab is a vibrant space designed for young scientists to explore life sciences in depth. Equipped with high-quality microscopes, models, and anatomical charts, students perform hands-on experiments to observe cells, tissues, and living organisms.
+              Our Biology Lab is a vibrant space designed for young scientists
+              to explore life sciences in depth. Equipped with high-quality
+              microscopes, models, and anatomical charts, students perform
+              hands-on experiments to observe cells, tissues, and living
+              organisms.
             </p>
             <p
               className="leading-relaxed"
-              style={{ fontFamily: "Nunito, sans-serif", color: "#8899b8", fontSize: "0.95rem" }}
+              style={{
+                fontFamily: "Nunito, sans-serif",
+                color: "#8899b8",
+                fontSize: "0.95rem",
+              }}
             >
-              The lab supports curriculum-based learning as well as independent exploration under the supervision of experienced faculty. With a focus on safety and curiosity, our lab fosters scientific thinking and practical understanding.
+              The lab supports curriculum-based learning as well as independent
+              exploration under the supervision of experienced faculty. With a
+              focus on safety and curiosity, our lab fosters scientific thinking
+              and practical understanding.
             </p>
           </div>
         </div>
@@ -65,9 +111,18 @@ const BiologyLab = () => {
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { img: "/images/chemistry.jpg", title: "Microscopic Studies" },
-            { img: "/images/bio.jpg",       title: "Human Anatomy" },
-            { img: "/images/chemistry.jpg", title: "Hands-On Learning" },
+            {
+              img: "/renamed_website_images/biology-lab-1.jpg",
+              title: "Microscopic Studies",
+            },
+            {
+              img: "/renamed_website_images/biology-lab-1.jpg",
+              title: "Human Anatomy",
+            },
+            {
+              img: "/renamed_website_images/biology-lab-1.jpg",
+              title: "Hands-On Learning",
+            },
           ].map((card, i) => (
             <div
               key={i}
@@ -75,12 +130,20 @@ const BiologyLab = () => {
               style={{ borderColor: "rgba(34,197,94,0.2)" }}
             >
               <div className="h-52 overflow-hidden">
-                <img src={card.img} alt={card.title} className="w-full h-full object-cover" />
+                <img
+                  src={card.img}
+                  alt={card.title}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="p-4 text-center">
                 <h3
                   className="font-bold"
-                  style={{ fontFamily: "Cinzel, serif", color: "#22c55e", fontSize: "0.95rem" }}
+                  style={{
+                    fontFamily: "Cinzel, serif",
+                    color: "#22c55e",
+                    fontSize: "0.95rem",
+                  }}
                 >
                   {card.title}
                 </h3>
